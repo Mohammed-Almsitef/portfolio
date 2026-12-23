@@ -8,7 +8,7 @@
   "tone": "emerald",
   "visual": "cloud",
   "image": "/projects/ros2-multi-robot-mapping/image.jpg",
-  "summary": "Two Lego Mindstorms EV3 robots build a single shared map together, bridged into ROS 2 and SLAM Toolbox over MQTT. It was my first ROS 2 project, built with hardware that was never meant to run it.",
+  "summary": "Two Lego Mindstorms EV3 robots build a single shared map together, bridged into ROS 2 and SLAM Toolbox over MQTT. It was my graduation project and my first in ROS 2, built with hardware that was never meant to run it.",
   "problem": "Our university lab had no budget to build robots from scratch, so the only robots available were Lego Mindstorms EV3 units: enough to drive motors and read a single infrared sensor, with nowhere near the compute to run ROS 2 on board. The team still needed two robots to explore independently and merge their observations into one consistent map, which meant designing a way to get an EV3 talking to a full ROS 2 stack it could never host itself.",
   "solution": "A ROS 2 node runs entirely on a central PC and talks to each EV3 brick over an MQTT bridge (Mosquitto broker), with the brick itself running only a thin ev3dev2 Python script that relays sensor readings and executes motor commands. On the PC side, that single infrared reading is synthesized into a 3-beam LaserScan so SLAM Toolbox can run as if a real laser were attached, differential-drive odometry and TF are published per robot, and SLAM Toolbox runs in synchronized multi-robot mode for both robots at once. A separate map-merge package fuses the two occupancy grids and publishes the TF between each robot's map and the merged one.",
   "how": [
