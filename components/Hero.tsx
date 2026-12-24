@@ -14,7 +14,7 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
   return (
     <section id="top">
       <div className="mx-auto grid max-w-page gap-x-14 gap-y-12 px-6 pb-20 pt-28 md:pb-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-32">
-        <div className="min-w-0">
+        <div className="on-band min-w-0">
           <h1 className="font-display t-hero">{site.name}</h1>
           <p className="t-lead mt-2 text-muted">{site.role}</p>
           <p className="t-lead mt-8 text-body">{site.tagline}</p>
@@ -44,7 +44,7 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
           <div data-print-hide>
             <SlamViewport labels={simLabels(locale)} />
           </div>
-          <figcaption className="mt-3 text-sm text-muted">
+          <figcaption className="on-band mt-3 text-sm">
             {t(locale, 'simCaption')}{' '}
             <a href={localePath(locale, '/demo')} className="ed-link text-text">
               {t(locale, 'tryDemo')}

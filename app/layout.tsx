@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { getAppearance, getSite } from '@/lib/content'
 import { alternatesFor } from '@/lib/metadata'
+import { PALETTE_CSS } from '@/lib/palette'
 import './globals.css'
 
 // One family for everything: IBM Plex, drawn for Latin and Arabic together, so
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${sans.variable} ${mono.variable} ${arabic.variable}`}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: PALETTE_CSS }} />
         {/*
           Runs synchronously before first paint, so the resolved theme is on
           <html> before anything is drawn — no flash of the wrong palette.

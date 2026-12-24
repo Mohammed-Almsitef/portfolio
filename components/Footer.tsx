@@ -6,7 +6,7 @@ export default async function Footer({ locale = 'en' }: { locale?: Locale }) {
   const [site, socials] = await Promise.all([getSite(locale), getSocials(locale)])
 
   return (
-    <footer data-print-hide className="border-t border-border text-sm">
+    <footer data-print-hide className="site-footer border-t border-border text-sm">
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-8">
         <p className="text-muted">
           © {new Date().getFullYear()} {site.name}

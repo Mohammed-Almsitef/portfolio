@@ -17,6 +17,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     title: post?.title ?? site.name,
     summary: post?.summary ?? site.tagline,
     name: `${site.name} — ${site.role}`,
-    tone: 'violet',
   })
 }
