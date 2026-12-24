@@ -58,7 +58,7 @@ export function formatDate(iso: string) {
 
 export function DraftBadge() {
   return (
-    <span className="rounded-full border border-[rgb(var(--tone-amber)/0.5)] px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-[rgb(var(--tone-amber))]">
+    <span className="rounded-full border border-[rgb(var(--tone-amber)/0.5)] px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-[rgb(var(--tone-amber))]">
       Draft
     </span>
   )

@@ -18,7 +18,7 @@ export const CONTROL_BUTTON =
  * The small uppercase label over a block. `mono-label` is what keeps this
  * readable in Arabic — see globals.css.
  */
-export const EYEBROW = 'mono-label font-mono text-[0.6875rem] uppercase tracking-wider text-muted'
+export const EYEBROW = 'mono-label font-mono text-xs uppercase tracking-wider text-muted'
 
 /**
  * A technology chip. Tone-aware: the element (or an ancestor) must set

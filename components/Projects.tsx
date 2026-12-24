@@ -12,12 +12,12 @@ import Section from './Section'
  * Cover art, in descending order of how much it proves: a clip outranks a
  * photo, which outranks the generated drawing.
  */
-function Cover({ p, className }: { p: Project; className: string }) {
+function Cover({ p, sizes, className }: { p: Project; sizes: string; className: string }) {
   if (p.clip) return <ProjectClip src={p.clip} poster={p.image} title={p.title} className={className} />
   if (p.image) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <Image src={p.image} alt="" fill sizes="(max-width: 768px) 100vw, 320px" className="object-cover" />
+        <Image src={p.image} alt="" fill sizes={sizes} className="object-cover" />
       </div>
     )
   }
@@ -26,8 +26,12 @@ function Cover({ p, className }: { p: Project; className: string }) {
 
 /**
  * Selected work as an editorial index: one row per project — number and
- * year, a serif title, the summary, the stack in a line — with the cover as a
- * small figure beside it. The whole row is the link to the case study.
+ * year, title, summary, the stack in a line — with the cover beside it. The
+ * whole row is the link to the case study.
+ *
+ * The first project leads with a large picture when it has a real one; a
+ * generated drawing is not worth that much room. On phones every cover sits
+ * above its text and summaries are cut short: the case study has the rest.
  */
 export default async function Projects({ title, locale = 'en' }: { title: string; locale?: Locale }) {
   const projects = await getProjects(locale)
@@ -35,20 +39,26 @@ export default async function Projects({ title, locale = 'en' }: { title: string
   return (
     <Section id="projects" title={title}>
       <ol className="divide-y divide-border border-y border-border">
-        {projects.map((p, i) => (
+        {projects.map((p, i) => {
+          const lead = i === 0 && Boolean(p.clip || p.image)
+          return (
           <li key={p.slug}>
             <Reveal delay={Math.min(i, 3) * 60}>
               <article
                 style={{ '--tone': `var(--tone-${p.tone})` } as React.CSSProperties}
-                className="group relative grid gap-6 py-9 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-10"
+                className={`group relative grid gap-6 py-9 md:gap-10 ${
+                  lead
+                    ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] xl:items-center'
+                    : 'md:grid-cols-[minmax(0,1fr)_20rem]'
+                }`}
               >
-                <div className="min-w-0">
+                <div className={`min-w-0 ${lead ? 'xl:order-none order-last' : 'max-md:order-last'}`}>
                   <p className="flex items-baseline gap-3 font-mono text-xs text-muted">
                     <span>{String(i + 1).padStart(2, '0')}</span>
                     <span aria-hidden="true">/</span>
                     <span>{p.year}</span>
                   </p>
-                  <h3 className="font-display t-3 mt-3">
+                  <h3 className={`font-display mt-3 ${lead ? 't-2' : 't-3'}`}>
                     {/* Stretched link: the whole row opens the case study. */}
                     <Link
                       href={localePath(locale, `/projects/${p.slug}`)}
@@ -57,7 +67,7 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                       {p.title}
                     </Link>
                   </h3>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-body">{p.summary}</p>
+                  <p className="mt-4 max-w-2xl leading-relaxed text-body max-md:line-clamp-3">{p.summary}</p>
                   <p className="mt-4 text-sm text-muted">{p.tags.slice(0, 5).join(' · ')}</p>
                   <div className="relative mt-5 flex flex-wrap items-center gap-5 text-sm">
                     <span className="pointer-events-none font-medium text-text">
@@ -80,12 +90,18 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                 </div>
                 <Cover
                   p={p}
-                  className="aspect-[16/10] w-full self-start overflow-hidden rounded-lg border border-border bg-elevated transition-transform duration-500 group-hover:scale-[1.015]"
+                  sizes={
+                    lead
+                      ? '(max-width: 1280px) 100vw, 680px'
+                      : '(max-width: 768px) 100vw, 320px'
+                  }
+                  className="aspect-[16/9] w-full self-start overflow-hidden rounded-lg border border-border bg-elevated transition-transform duration-500 group-hover:scale-[1.015]"
                 />
               </article>
             </Reveal>
           </li>
-        ))}
+          )
+        })}
       </ol>
     </Section>
   )

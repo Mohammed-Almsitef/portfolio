@@ -298,12 +298,12 @@ function Fleet() {
         <g key={l.label}>
           <rect x={60} y={l.y} width={110} height={22} rx={4} fill="currentColor" opacity={l.o * 0.35} />
           <rect x={60} y={l.y} width={110} height={22} rx={4} fill="none" stroke="currentColor" strokeWidth="1" opacity={l.o} />
-          <text x={72} y={l.y + 15} fontSize="10" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.9}>
+          <text x={72} y={l.y + 15} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.9}>
             {l.label}
           </text>
         </g>
       ))}
-      <text x={60} y={70} fontSize="9" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.6}>
+      <text x={60} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.6}>
         swb_robot v2.x · apt
       </text>
       {robots.map((r, i) => (
@@ -367,7 +367,7 @@ function Gamepad() {
       <path d="M128 70 h44" strokeWidth="3" opacity="0.9" />
       {/* Command to the robot */}
       <path d="M250 112 C 275 112, 285 100, 305 100" strokeWidth="1.3" strokeDasharray="3 4" opacity="0.55" />
-      <text x={258} y={92} fontSize="9" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.7">
+      <text x={246} y={88} fontSize="11" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.7">
         /cmd_vel
       </text>
       <circle cx={330} cy={100} r={16} strokeWidth="2" />
@@ -411,7 +411,7 @@ function Dock() {
       <circle cx={250} cy={113} r={4} fill="currentColor" stroke="none" />
       {/* Start pose */}
       <circle cx={90} cy={165} r={4} fill="currentColor" stroke="none" opacity="0.6" />
-      <text x={60} y={62} fontSize="9" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
+      <text x={60} y={62} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
         fig. docking approach
       </text>
     </g>
@@ -451,7 +451,7 @@ function Pipeline() {
           <path d={`M304 ${89 + i * 24} h${40 - i * 8}`} strokeWidth="2" />
         </g>
       ))}
-      <text x={40} y={70} fontSize="9" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
+      <text x={40} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
         text → word2vec → LSTM → courses
       </text>
     </g>

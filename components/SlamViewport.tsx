@@ -489,7 +489,7 @@ export default function SlamViewport({ labels }: { labels: SlamLabels }) {
   return (
     <figure className="slam-panel glass relative overflow-hidden rounded-2xl">
       {/* Title bar, in the manner of an RViz window. */}
-      <figcaption className="mono-label flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 font-mono text-[0.7rem] text-muted">
+      <figcaption className="mono-label flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 font-mono text-xs text-muted">
         <span className="flex min-w-0 items-center gap-2">
           <span aria-hidden="true" className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-[rgb(var(--tone-status))] opacity-60" />
@@ -564,7 +564,7 @@ export default function SlamViewport({ labels }: { labels: SlamLabels }) {
         <div
           aria-hidden="true"
           dir="ltr"
-          className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3 font-mono text-[0.65rem] sm:text-[0.7rem]"
+          className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3 font-mono text-xs"
         >
           <span
             ref={modeRef}
@@ -578,7 +578,7 @@ export default function SlamViewport({ labels }: { labels: SlamLabels }) {
         <div
           aria-hidden="true"
           dir="ltr"
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 font-mono text-[0.65rem] sm:text-[0.7rem]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 font-mono text-xs"
         >
           <span
             ref={poseRef}
@@ -587,7 +587,7 @@ export default function SlamViewport({ labels }: { labels: SlamLabels }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-2.5 font-mono text-[0.68rem] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-2.5 font-mono text-xs text-muted">
         <span ref={hintRef} className="mono-label">
           {labels.hint}
         </span>
