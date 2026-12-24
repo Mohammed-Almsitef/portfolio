@@ -21,7 +21,7 @@ function Entry({ when, children }: { when: string; children: React.ReactNode }) 
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       {children}
-      <span className="font-mono text-xs text-muted">{when}</span>
+      <span className="font-mono text-sm text-muted">{when}</span>
     </li>
   )
 }
@@ -59,19 +59,16 @@ export default async function Experience({
                   <span>{job.company}</span>
                 )}
               </h3>
-              <span className="font-mono text-xs text-muted">
+              <span className="font-mono text-sm text-muted">
                 {job.period}
               </span>
             </div>
 
             <p className="t-lead mt-3 max-w-3xl text-body">{job.description}</p>
 
-            <ul className="mt-7 max-w-3xl divide-y divide-border border-y border-border">
+            <ul className="mt-8 grid max-w-5xl list-disc gap-x-14 gap-y-5 ps-5 marker:text-accent md:grid-cols-2">
               {job.highlights.map((h, i) => (
-                <li key={i} className="flex gap-4 py-3.5 leading-relaxed text-body">
-                  <span aria-hidden="true" className="mt-1 shrink-0 font-mono text-xs text-muted">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                <li key={i} className="ps-1 leading-relaxed text-body">
                   {h}
                 </li>
               ))}
@@ -88,7 +85,7 @@ export default async function Experience({
               const [institution, ...rest] = e.school.split(' · ')
               return (
                 <li key={e.degree} className="grid gap-1 py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-8">
-                  <p className="font-mono text-xs text-muted">{e.period}</p>
+                  <p className="font-mono text-sm text-muted">{e.period}</p>
                   <div>
                   <p className="font-display t-4">{e.degree}</p>
                   <p className="mt-1.5 text-sm text-body">

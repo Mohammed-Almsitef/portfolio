@@ -182,6 +182,12 @@ export async function getContact(locale: Locale = 'en') {
   }
 }
 
+/** The few skills shown large above the full list. */
+export async function getStrengths(locale: Locale = 'en') {
+  const { strengths } = await TREE[locale].skills.readOrThrow()
+  return strengths.map((s) => ({ title: s.title, proof: s.proof }))
+}
+
 export async function getSkillGroups(locale: Locale = 'en') {
   const { groups } = await TREE[locale].skills.readOrThrow()
   return shown(groups).map((g) => ({

@@ -897,15 +897,15 @@ body {
   --color-body: #3e4a5c;
   --color-muted: #5b6980;
 
-  /* Dark: the deck's navy, cream ink. */
-  --d-bg: #172640;
-  --d-surface: #1f3150;
-  --d-elevated: #263a5c;
-  --d-border: #2e4366;
-  --d-border-strong: #4a5d80;
+  /* Charcoal with a trace of the navy: less blue, easier on the eyes. */
+  --d-bg: #151a22;
+  --d-surface: #1d232d;
+  --d-elevated: #262d39;
+  --d-border: #313a48;
+  --d-border-strong: #505b6c;
   --d-text: #f4f1e8;
-  --d-body: #d5dde8;
-  --d-muted: #9aaac4;
+  --d-body: #d6d9de;
+  --d-muted: #a4acb8;
 
   /* Supporting tones from the deck: teal, gold, slate, burnt orange.
      Darker on paper, brighter on navy. */
@@ -1073,7 +1073,7 @@ main > .band:is(#top, #contact) {
     inset 0 -1px 0 var(--color-border);
 }
 :root[data-theme='dark'] main > .section:nth-of-type(odd):not(#contact) {
-  --color-bg: #1c2d4a;
+  --color-bg: #1b212b;
   background: var(--color-bg);
 }
 /* The rule above each section belongs to the page rhythm, not to a band:
@@ -1081,25 +1081,25 @@ main > .band:is(#top, #contact) {
 main > .section > div > div {
   border-top-width: 0;
 }
-/* In dark mode the whole site is navy, so the covers drop to a deep navy
-   below the slate navy of the page, with a faint edge where they meet. */
+/* In dark mode the page is charcoal and the covers drop below it, keeping a
+   little of the navy, with a faint edge where they meet. */
 :root[data-theme='dark'] main > .band:is(#top, #contact) {
-  --color-bg: #0b1322;
-  --color-surface: #121e33;
-  --color-elevated: #19273f;
-  --color-border: #233552;
-  --color-border-strong: #3a4c6b;
+  --color-bg: #0c1119;
+  --color-surface: #141b26;
+  --color-elevated: #1c2531;
+  --color-border: #283241;
+  --color-border-strong: #465265;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.05),
     inset 0 -1px 0 rgb(255 255 255 / 0.05);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) main > .band:is(#top, #contact) {
-    --color-bg: #0b1322;
-    --color-surface: #121e33;
-    --color-elevated: #19273f;
-    --color-border: #233552;
-    --color-border-strong: #3a4c6b;
+    --color-bg: #0c1119;
+    --color-surface: #141b26;
+    --color-elevated: #1c2531;
+    --color-border: #283241;
+    --color-border-strong: #465265;
   }
 }
 /* Highlight cards: a navy cap on paper, the accent on navy (cream read harsh). */
@@ -1170,3 +1170,11 @@ main > .section > div > div {
 [lang='ar'] .t-2 { line-height: 1.45; }
 [lang='ar'] .t-3 { line-height: 1.5; }
 [lang='ar'] .t-4 { line-height: 1.6; }
+
+/* Drawn project covers: the same solid navy in both themes. */
+.cover-art {
+  background: #16233a;
+}
+:root[data-theme='dark'] .cover-art {
+  background: #1a2942;
+}

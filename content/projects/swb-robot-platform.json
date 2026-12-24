@@ -1,7 +1,7 @@
 {
   "title": "One ROS 2 Codebase for a Mixed Robot Fleet",
   "year": "2026",
-  "tone": "blue",
+  "tone": "teal",
   "visual": "fleet",
   "summary": "The core ROS 2 package that runs every SWB robot: four robots across three hardware models, one codebase, layered configuration, monthly releases shipped as Debian packages through CI.",
   "problem": "SWB's robots had grown one at a time. Each one carried hand-edited navigation and driver config that had drifted away from the repository, so a fix on one robot quietly failed to reach the others, and updating a robot meant SSH, copying files and hoping. With different bases, lidars, cameras and wheel drivers across the fleet, there was no single answer to the question \"what software is this robot running?\"",

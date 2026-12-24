@@ -91,7 +91,7 @@ export default async function Contact({
             {details.map((d) => (
               <div key={d.k} className="py-4">
                 <dt className={EYEBROW}>{d.k}</dt>
-                <dd className="mt-1.5 text-sm font-medium">{d.v}</dd>
+                <dd className="mt-1.5 text-base font-medium">{d.v}</dd>
               </div>
             ))}
           </dl>

@@ -435,6 +435,17 @@ const skillsDef = (dir: string, tag: string, projectsCollection: 'projects' | 'p
     path: `${dir}/skills`,
     format: { data: 'json' },
     schema: {
+      strengths: fields.array(
+        fields.object({
+          title: fields.text({ label: 'Strength' }),
+          proof: fields.text({ label: 'Proof', description: 'A few words: where it was used.' }),
+        }),
+        {
+          label: 'Main strengths',
+          description: 'Shown large above the full list. Six reads best.',
+          itemLabel: (props) => props.fields.title.value || 'Strength',
+        },
+      ),
       groups: fields.array(
         fields.object({
           title: fields.text({ label: 'Group' }),

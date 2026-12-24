@@ -7,7 +7,7 @@ export default function AskButton({ label }: { label: string }) {
       type="button"
       data-print-hide
       onClick={() => window.dispatchEvent(new Event('ask:open'))}
-      className="ed-link px-2 py-1 font-medium text-body sm:px-0"
+      className="ed-link py-1 font-medium text-body"
     >
       {label}
     </button>

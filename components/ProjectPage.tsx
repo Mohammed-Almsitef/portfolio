@@ -131,7 +131,7 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
       <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-14 md:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
         <div>
-          <p className="font-mono text-xs text-muted">
+          <p className="font-mono text-sm text-muted">
             <span className="text-[rgb(var(--tone))]">{String(index + 1).padStart(2, '0')}</span> ·{' '}
             {project.year}
           </p>
@@ -147,16 +147,16 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
           <dl className="mt-7 grid gap-x-8 gap-y-4 border-t border-border pt-6 text-sm sm:grid-cols-[auto_1fr]">
             {project.role && (
               <div className="sm:col-span-2">
-                <dt className="text-xs text-muted">{t(locale, 'myRole')}</dt>
+                <dt className="text-sm text-muted">{t(locale, 'myRole')}</dt>
                 <dd className="mt-1 leading-relaxed">{project.role}</dd>
               </div>
             )}
             <div>
-              <dt className="text-xs text-muted">{t(locale, 'factYear')}</dt>
+              <dt className="text-sm text-muted">{t(locale, 'factYear')}</dt>
               <dd className="mt-1 whitespace-nowrap">{project.year}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted">{t(locale, 'factStack')}</dt>
+              <dt className="text-sm text-muted">{t(locale, 'factStack')}</dt>
               <dd className="mt-1">{project.tags.slice(0, 5).join(' · ')}</dd>
             </div>
           </dl>
@@ -184,7 +184,7 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
               src={project.clip}
               poster={project.image}
               title={project.title}
-              className="aspect-[16/10] w-full rounded-2xl border border-border"
+              className="aspect-[16/9] w-full rounded-2xl border border-border"
             />
           ) : project.videoUrl ? (
             <VideoEmbed url={project.videoUrl} title={project.title} />
@@ -202,7 +202,8 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
           ) : (
             <ProjectVisual
               kind={project.visual}
-              className="aspect-[16/10] w-full rounded-2xl border border-border"
+              tone={project.tone}
+              className="aspect-[16/9] w-full rounded-2xl border border-border"
             />
           )}
         </div>
@@ -276,9 +277,9 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
             style={{ '--tone': `var(--tone-${next.tone})` } as React.CSSProperties}
             className="glass glow-border group flex flex-col overflow-hidden rounded-2xl"
           >
-            <ProjectVisual kind={next.visual} className="h-48" />
+            <ProjectVisual kind={next.visual} tone={next.tone} className="h-48" />
             <div className="p-6">
-              <p className="text-xs text-muted">{t(locale, 'nextProject')}</p>
+              <p className="text-sm text-muted">{t(locale, 'nextProject')}</p>
               <p className="mt-1.5 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
                 {next.title}{' '}
                 <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1 rtl:-scale-x-100">

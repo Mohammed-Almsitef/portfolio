@@ -21,7 +21,7 @@ function Cover({ p, sizes, className }: { p: Project; sizes: string; className: 
       </div>
     )
   }
-  return <ProjectVisual kind={p.visual} className={className} />
+  return <ProjectVisual kind={p.visual} tone={p.tone} className={className} />
 }
 
 /**
@@ -53,7 +53,7 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                 }`}
               >
                 <div className={`min-w-0 ${lead ? 'xl:order-none order-last' : 'max-md:order-last'}`}>
-                  <p className="flex items-baseline gap-3 font-mono text-xs text-muted">
+                  <p className="flex items-baseline gap-3 font-mono text-sm text-muted">
                     <span>{String(i + 1).padStart(2, '0')}</span>
                     <span aria-hidden="true">/</span>
                     <span>{p.year}</span>

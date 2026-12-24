@@ -1,3 +1,5 @@
+import type { Tone } from '@/lib/tones'
+
 /**
  * Generated cover art for a project card.
  *
@@ -5,9 +7,9 @@
  * server and client render byte-identical markup — a random layout here would
  * be a hydration mismatch on every load.
  *
- * These are placeholders with intent: each `kind` echoes what the project
- * actually does, so the grid reads as designed rather than empty until real
- * screenshots go in via a project's `image` field.
+ * Each `kind` echoes what the project actually does. Drawn bright on solid
+ * navy in both themes, so a drawing holds its own beside a photo until a real
+ * one goes in via the project's `image` field.
  */
 export type VisualKind =
   | 'graph'
@@ -283,8 +285,8 @@ function Layers() {
 function Fleet() {
   const stack = [
     { y: 78, label: 'robot', o: 0.85 },
-    { y: 104, label: 'model', o: 0.55 },
-    { y: 130, label: 'defaults', o: 0.3 },
+    { y: 104, label: 'model', o: 0.7 },
+    { y: 130, label: 'defaults', o: 0.5 },
   ]
   const robots = [
     { x: 300, y: 64, shape: 'circle' },
@@ -296,14 +298,14 @@ function Fleet() {
     <g>
       {stack.map((l) => (
         <g key={l.label}>
-          <rect x={60} y={l.y} width={110} height={22} rx={4} fill="currentColor" opacity={l.o * 0.35} />
+          <rect x={60} y={l.y} width={110} height={22} rx={4} fill="currentColor" opacity={l.o * 0.5} />
           <rect x={60} y={l.y} width={110} height={22} rx={4} fill="none" stroke="currentColor" strokeWidth="1" opacity={l.o} />
           <text x={72} y={l.y + 15} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.9}>
             {l.label}
           </text>
         </g>
       ))}
-      <text x={60} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.6}>
+      <text x={60} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" opacity={0.95}>
         swb_robot v2.x · apt
       </text>
       {robots.map((r, i) => (
@@ -314,7 +316,7 @@ function Fleet() {
             stroke="currentColor"
             strokeWidth="1.2"
             strokeDasharray="3 4"
-            opacity="0.5"
+            opacity="0.8"
           />
           {r.shape === 'circle' && <circle cx={r.x} cy={r.y} r={12} fill="none" stroke="currentColor" strokeWidth="2" />}
           {r.shape === 'square' && (
@@ -349,7 +351,7 @@ function Gamepad() {
         opacity="0.9"
       />
       {/* D-pad */}
-      <path d="M96 100 h10 v-10 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 z" strokeWidth="1.5" opacity="0.7" />
+      <path d="M96 100 h10 v-10 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 z" strokeWidth="1.8" opacity="0.9" />
       {/* Face buttons */}
       {[
         [200, 92],
@@ -357,17 +359,17 @@ function Gamepad() {
         [200, 120],
         [186, 106],
       ].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={6} strokeWidth="1.5" opacity={i === 1 ? 1 : 0.6} />
+        <circle key={i} cx={x} cy={y} r={6} strokeWidth="1.5" opacity={i === 1 ? 1 : 0.85} />
       ))}
       {/* Sticks */}
-      <circle cx={128} cy={136} r={13} strokeWidth="1.5" opacity="0.7" />
-      <circle cx={172} cy={136} r={13} strokeWidth="1.5" opacity="0.7" />
+      <circle cx={128} cy={136} r={13} strokeWidth="1.8" opacity="0.9" />
+      <circle cx={172} cy={136} r={13} strokeWidth="1.8" opacity="0.9" />
       <circle cx={132} cy={131} r={5} fill="currentColor" stroke="none" opacity="0.9" />
       {/* Light bar */}
       <path d="M128 70 h44" strokeWidth="3" opacity="0.9" />
       {/* Command to the robot */}
-      <path d="M250 112 C 275 112, 285 100, 305 100" strokeWidth="1.3" strokeDasharray="3 4" opacity="0.55" />
-      <text x={246} y={88} fontSize="11" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.7">
+      <path d="M250 112 C 275 112, 285 100, 305 100" strokeWidth="1.3" strokeDasharray="3 4" opacity="0.85" />
+      <text x={246} y={88} fontSize="11" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.95">
         /cmd_vel
       </text>
       <circle cx={330} cy={100} r={16} strokeWidth="2" />
@@ -411,7 +413,7 @@ function Dock() {
       <circle cx={250} cy={113} r={4} fill="currentColor" stroke="none" />
       {/* Start pose */}
       <circle cx={90} cy={165} r={4} fill="currentColor" stroke="none" opacity="0.6" />
-      <text x={60} y={62} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
+      <text x={60} y={62} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.95">
         fig. docking approach
       </text>
     </g>
@@ -425,7 +427,7 @@ function Pipeline() {
     <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
       {/* Query box */}
       <rect x={40} y={86} width={92} height={54} rx={8} strokeWidth="2" />
-      <path d="M52 104 h64 M52 116 h48 M52 128 h56" strokeWidth="2" opacity="0.55" />
+      <path d="M52 104 h64 M52 116 h48 M52 128 h56" strokeWidth="2" opacity="0.8" />
       {/* Arrow */}
       <path d="M140 113 h24 m-6 -6 l6 6 l-6 6" strokeWidth="2" opacity="0.7" />
       {/* Embedding vector */}
@@ -446,12 +448,12 @@ function Pipeline() {
       <path d="M262 113 h24 m-6 -6 l6 6 l-6 6" strokeWidth="2" opacity="0.7" />
       {/* Ranked results */}
       {[0, 1, 2].map((i) => (
-        <g key={i} opacity={1 - i * 0.28}>
+        <g key={i} opacity={1 - i * 0.18}>
           <rect x={296} y={80 + i * 24} width={70} height={18} rx={4} strokeWidth="1.6" />
           <path d={`M304 ${89 + i * 24} h${40 - i * 8}`} strokeWidth="2" />
         </g>
       ))}
-      <text x={40} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.6">
+      <text x={40} y={70} fontSize="13" fontFamily="ui-monospace, monospace" fill="currentColor" stroke="none" opacity="0.95">
         text → word2vec → LSTM → courses
       </text>
     </g>
@@ -471,16 +473,21 @@ const SHAPES: Record<VisualKind, () => React.ReactNode> = {
   pipeline: Pipeline,
 }
 
+/** Crops for drawings that leave a wide margin, so they fill the cover. */
+const CROP: Partial<Record<VisualKind, string>> = {
+  fleet: '42 28 320 180',
+  gamepad: '46 37 322 181',
+  pipeline: '28 10 350 197',
+}
+
 export default function ProjectVisual({
   kind,
+  tone,
   className = '',
-  sideFade = false,
 }: {
   kind: VisualKind
+  tone: Tone
   className?: string
-  /** Set when the art sits beside the copy rather than above it, so the
-   *  softening runs toward the text instead of upward. */
-  sideFade?: boolean
 }) {
   const Shape = SHAPES[kind]
   return (
@@ -491,10 +498,12 @@ export default function ProjectVisual({
       dir="ltr"
       // Decorative only: on paper it would render as a block of black ink.
       data-print-hide
-      className={`relative overflow-hidden bg-bg/40 text-[rgb(var(--tone,var(--tone-blue)))] ${className}`}
+      // The bright variant of the tone, whatever theme the page is in.
+      style={{ color: `rgb(var(--d-tone-${tone}))` }}
+      className={`cover-art relative overflow-hidden ${className}`}
     >
       <svg
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={CROP[kind] ?? `0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
         className="size-full"
         role="presentation"
@@ -502,12 +511,6 @@ export default function ProjectVisual({
         <Grid />
         <Shape />
       </svg>
-      {/* Softens the art into the card so it reads as a backdrop, not a photo. */}
-      <div
-        className={`absolute inset-0 from-surface via-surface/10 to-transparent ${
-          sideFade ? 'bg-gradient-to-t md:bg-gradient-to-r' : 'bg-gradient-to-t'
-        }`}
-      />
     </div>
   )
 }

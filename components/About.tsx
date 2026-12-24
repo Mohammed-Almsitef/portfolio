@@ -58,8 +58,8 @@ export default async function About({
               <dl className="mt-4 divide-y divide-border">
                 {facts.map((f) => (
                   <div key={f.k}>
-                    <dt className="pt-3 text-xs text-muted">{f.k}</dt>
-                    <dd className="mt-0.5 pb-3 text-sm font-medium leading-snug">{f.v}</dd>
+                    <dt className="pt-3 text-sm text-muted">{f.k}</dt>
+                    <dd className="mt-0.5 pb-3 text-base font-medium leading-snug">{f.v}</dd>
                   </div>
                 ))}
               </dl>

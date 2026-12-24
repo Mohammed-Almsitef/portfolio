@@ -1,4 +1,30 @@
 {
+  "strengths": [
+    {
+      "title": "ROS 2 in C++ and Python",
+      "proof": "The core package behind four robots"
+    },
+    {
+      "title": "Nav2 and MPPI tuning",
+      "proof": "On production robots"
+    },
+    {
+      "title": "Self-docking and charging",
+      "proof": "Rewritten from scratch for Manara"
+    },
+    {
+      "title": "Motor drivers over RS-485",
+      "proof": "BLDC motors, driver written from scratch"
+    },
+    {
+      "title": "Localization",
+      "proof": "Wheel odometry fused with gyro data"
+    },
+    {
+      "title": "Release engineering",
+      "proof": "Debian packages from CI, updated with apt"
+    }
+  ],
   "groups": [
     {
       "title": "ROS 2 & Navigation",
