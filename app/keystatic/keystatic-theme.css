@@ -116,8 +116,8 @@
 .kui-theme.kui-theme {
   /* Keystar reaches for --font-inter: point it at the site's text face (Geist)
      and its code face at Geist Mono. */
-  --font-inter: var(--font-geist);
-  --kui-typography-font-family-code: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+  --font-inter: var(--font-plex);
+  --kui-typography-font-family-code: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
 
   /* The site's cards and buttons are gently rounded. */
@@ -131,7 +131,7 @@
 /* Page titles ("Projects", "Site & contact") in the site's display face.
    Element selectors only: stable across Keystatic releases. */
 .kui-theme h1 {
-  font-family: var(--font-display), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-plex), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -151,7 +151,7 @@
   align-items: center;
   gap: 0.125rem;
   padding: 0.25rem;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-plex), system-ui, sans-serif;
   font-size: 0.75rem;
   border: 1px solid var(--kui-color-border-neutral);
   border-radius: var(--kui-size-radius-full);
@@ -206,7 +206,7 @@
   border: 0;
   border-radius: var(--kui-size-radius-full);
   background: transparent;
-  font: 600 0.75rem/1.2 var(--font-geist), system-ui, sans-serif;
+  font: 600 0.75rem/1.2 var(--font-plex), system-ui, sans-serif;
   color: var(--kui-color-foreground-neutral-secondary);
   cursor: pointer;
   transition:
@@ -215,7 +215,7 @@
 }
 
 .kst-lang button[lang='ar'] {
-  font-family: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-plex), system-ui, sans-serif;
 }
 
 .kst-lang button:hover {

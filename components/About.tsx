@@ -1,6 +1,6 @@
 import { getAbout, getContact, getSite } from '@/lib/content'
 import AboutPhoto from './AboutPhoto'
-import Section from './Section'
+import Section, { Row } from './Section'
 import { t, type Locale } from '@/lib/locale'
 
 export default async function About({
@@ -23,46 +23,27 @@ export default async function About({
 
   return (
     <Section id="about" title={title}>
-      <div className="grid items-start gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-        {/* Set in the manager under About. Hidden entirely if none is set. */}
-        {about.photo && (
-          <div className="mx-auto lg:mx-0">
-            <AboutPhoto
-              src={about.photo}
-              alt={site.name}
-              onPhones={about.photoOnPhones}
-            />
-          </div>
-        )}
-
-        <div>
-          <div className="max-w-2xl space-y-5">
-            {about.paragraphs.map((p, i) => (
-              <p
-                key={i}
-                className={
-                  i === 0
-                    ? 't-3 font-medium tracking-[-0.02em] text-text'
-                    : 'leading-relaxed text-body md:text-[1.0625rem]'
-                }
-              >
-                {p}
-              </p>
-            ))}
-          </div>
+      <Row
+        side={
+          about.photo && <AboutPhoto src={about.photo} alt={site.name} onPhones={about.photoOnPhones} />
+        }
+      >
+        <div className="max-w-2xl space-y-5">
+          {about.paragraphs.map((p, i) => (
+            <p key={i} className="t-lead text-body">
+              {p}
+            </p>
+          ))}
         </div>
-      </div>
-
-      {facts.length > 0 && (
-        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2 xl:grid-cols-4">
+        <dl className="mt-10 max-w-2xl space-y-2">
           {facts.map((f) => (
-            <div key={f.k}>
-              <dt className="text-sm text-muted">{f.k}</dt>
-              <dd className="mt-1 font-medium">{f.v}</dd>
+            <div key={f.k} className="grid grid-cols-[8rem_1fr] gap-4">
+              <dt className="text-muted">{f.k}</dt>
+              <dd>{f.v}</dd>
             </div>
           ))}
         </dl>
-      )}
+      </Row>
     </Section>
   )
 }

@@ -1,18 +1,8 @@
 {
   "order": [
     {
-      "key": "about",
-      "label": "About",
-      "visible": true
-    },
-    {
       "key": "projects",
       "label": "Projects",
-      "visible": true
-    },
-    {
-      "key": "skills",
-      "label": "Skills",
       "visible": true
     },
     {
@@ -21,13 +11,23 @@
       "visible": true
     },
     {
+      "key": "skills",
+      "label": "Skills",
+      "visible": true
+    },
+    {
+      "key": "writing",
+      "label": "Writing",
+      "visible": true
+    },
+    {
       "key": "teaching",
       "label": "Teaching",
       "visible": false
     },
     {
-      "key": "writing",
-      "label": "Writing",
+      "key": "about",
+      "label": "About",
       "visible": true
     },
     {

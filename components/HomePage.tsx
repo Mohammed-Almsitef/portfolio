@@ -12,8 +12,6 @@ import Contact from '@/components/Contact'
 import Writing from '@/components/Writing'
 import Teaching from '@/components/Teaching'
 import Footer from '@/components/Footer'
-import BackToTop from '@/components/BackToTop'
-import ScrollProgress from '@/components/ScrollProgress'
 import StructuredData from '@/components/StructuredData'
 import {
   arabicEnabled,
@@ -71,7 +69,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       {/* Machine-readable identity, for the name query. */}
       <StructuredData locale={locale} />
 
-      <ScrollProgress />
       <Nav
         siteName={site.name}
         sections={sections}
@@ -95,7 +92,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       </main>
 
       <Footer locale={locale} />
-      <BackToTop label={t(locale, 'backToTop')} />
       {assistantEnabled() && <AskDialog locale={locale} email={site.email} />}
       <CommandPalette
         assistant={assistantEnabled()}

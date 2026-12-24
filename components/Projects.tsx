@@ -4,98 +4,70 @@ import { getProjects, type Project } from '@/lib/content'
 import { outbound } from '@/lib/links'
 import { localePath, t, type Locale } from '@/lib/locale'
 import ProjectClip from './ProjectClip'
-import ProjectVisual from './ProjectVisual'
-import Reveal from './Reveal'
-import Section from './Section'
+import Section, { Row } from './Section'
 
-/**
- * Cover art, in descending order of how much it proves: a clip outranks a
- * photo, which outranks the generated drawing.
- */
-function Cover({ p, sizes, className }: { p: Project; sizes: string; className: string }) {
-  if (p.clip) return <ProjectClip src={p.clip} poster={p.image} title={p.title} className={className} />
-  if (p.image) {
-    return (
-      <div className={`relative overflow-hidden ${className}`}>
-        <Image src={p.image} alt="" fill sizes={sizes} className="object-cover" />
-      </div>
-    )
-  }
-  return <ProjectVisual kind={p.visual} tone={p.tone} className={className} />
+/** Real pictures and clips only: a project without one is told in words. */
+function Media({ p, wide }: { p: Project; wide: boolean }) {
+  const box = `aspect-[16/9] w-full ${wide ? '' : 'max-w-md'}`
+  if (p.clip) return <ProjectClip src={p.clip} poster={p.image} title={p.title} className={box} />
+  return (
+    <div className={`relative overflow-hidden ${box}`}>
+      <Image
+        src={p.image!}
+        alt={p.title}
+        fill
+        sizes={wide ? '(max-width: 1280px) 100vw, 1232px' : '(max-width: 768px) 100vw, 448px'}
+        className="object-cover"
+      />
+    </div>
+  )
 }
 
-/**
- * Selected work as an editorial index: one row per project — year,
- * title, summary, the stack in a line — with the cover beside it. The
- * whole row is the link to the case study.
- *
- * The first project leads with a large picture when it has a real one; a
- * generated drawing is not worth that much room. On phones every cover sits
- * above its text and summaries are cut short: the case study has the rest.
- */
 export default async function Projects({ title, locale = 'en' }: { title: string; locale?: Locale }) {
   const projects = await getProjects(locale)
 
   return (
     <Section id="projects" title={title}>
-      <ol className="divide-y divide-border border-y border-border">
+      <ol className="space-y-14 md:space-y-16">
         {projects.map((p, i) => {
-          const lead = i === 0 && Boolean(p.clip || p.image)
+          const media = Boolean(p.clip || p.image)
+          const lead = i === 0 && media
           return (
-          <li key={p.slug}>
-            <Reveal delay={Math.min(i, 3) * 60}>
-              <article
-                style={{ '--tone': `var(--tone-${p.tone})` } as React.CSSProperties}
-                className={`group relative grid gap-6 py-9 md:gap-10 ${
-                  lead
-                    ? ''
-                    : 'md:grid-cols-[minmax(0,1fr)_20rem]'
-                }`}
-              >
-                <div className={`min-w-0 ${lead ? 'order-last' : 'max-md:order-last'}`}>
-                  <p className="text-sm text-muted">{p.year}</p>
-                  <h3 className={`font-display mt-2 ${lead ? 't-2' : 't-3'}`}>
-                    {/* Stretched link: the whole row opens the case study. */}
-                    <Link
-                      href={localePath(locale, `/projects/${p.slug}`)}
-                      className="decoration-1 underline-offset-[0.18em] after:absolute after:inset-0 after:content-[''] group-hover:underline"
-                    >
-                      {p.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-4 max-w-3xl leading-relaxed text-body max-md:line-clamp-3">{p.summary}</p>
-                  <p className="mt-4 text-sm text-muted">{p.tags.slice(0, 5).join(' · ')}</p>
-                  <div className="relative mt-5 flex flex-wrap items-center gap-5 text-sm">
-                    <span className="pointer-events-none font-medium text-text">
-                      {t(locale, 'caseStudy')}{' '}
-                      <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1 rtl:-scale-x-100">
-                        →
-                      </span>
-                    </span>
-                    {p.repoUrl && (
-                      <a {...outbound(p.repoUrl)} className="ed-link relative z-1 text-muted hover:text-text">
-                        {t(locale, 'source')} ↗
-                      </a>
-                    )}
-                    {p.videoUrl && (
-                      <a {...outbound(p.videoUrl)} className="ed-link relative z-1 text-muted hover:text-text">
-                        {t(locale, 'video')} ↗
-                      </a>
-                    )}
+            <li key={p.slug}>
+              <article>
+                {lead && (
+                  <div className="mb-7">
+                    <Media p={p} wide />
                   </div>
-                </div>
-                <Cover
-                  p={p}
-                  sizes={
-                    lead
-                      ? '(max-width: 1024px) 100vw, 970px'
-                      : '(max-width: 768px) 100vw, 320px'
+                )}
+                <Row
+                  side={
+                    <>
+                      <h3 className="font-display t-4">
+                        <Link href={localePath(locale, `/projects/${p.slug}`)} className="ed-link">
+                          {p.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-muted">{p.year}</p>
+                    </>
                   }
-                  className="aspect-[16/9] w-full self-start overflow-hidden rounded-lg border border-border bg-elevated transition-transform duration-500 group-hover:scale-[1.015]"
-                />
+                >
+                  <p className="max-w-2xl leading-relaxed text-body">{p.summary}</p>
+                  <p className="mt-3 max-w-2xl text-sm text-muted">{p.tags.slice(0, 5).join(', ')}</p>
+                  {(p.repoUrl || p.videoUrl) && (
+                    <p className="mt-3 flex gap-5 text-sm">
+                      {p.repoUrl && <a {...outbound(p.repoUrl)} className="ed-link">{t(locale, 'source')}</a>}
+                      {p.videoUrl && <a {...outbound(p.videoUrl)} className="ed-link">{t(locale, 'video')}</a>}
+                    </p>
+                  )}
+                  {media && !lead && (
+                    <div className="mt-6">
+                      <Media p={p} wide={false} />
+                    </div>
+                  )}
+                </Row>
               </article>
-            </Reveal>
-          </li>
+            </li>
           )
         })}
       </ol>

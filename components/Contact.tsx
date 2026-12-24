@@ -4,16 +4,10 @@ import { assistantEnabled } from '@/lib/assistant/config'
 import ContactForm from './ContactForm'
 import CopyEmail from './CopyEmail'
 import Section from './Section'
-import SocialIcon from './SocialIcon'
 import { outbound } from '@/lib/links'
 import { t, type Locale } from '@/lib/locale'
-import { EYEBROW } from '@/lib/styles'
 
-/**
- * How to reach me, in the order a recruiter acts: the pitch, email (copyable),
- * the CV, then profiles as labelled links rather than a row of bare logos.
- * The facts beside it are the ones people filter on: where, when, how fast.
- */
+/** Email first, then the CV and profiles. The form shows once it is set up. */
 export default async function Contact({
   title,
   locale = 'en',
@@ -27,74 +21,40 @@ export default async function Contact({
     getContact(locale),
   ])
 
-  const details = [
-    { k: t(locale, 'basedIn'), v: site.location },
-    site.workPreference && { k: t(locale, 'availability'), v: site.workPreference },
-    contact.timezone && { k: t(locale, 'timezone'), v: contact.timezone },
-    contact.responseTime && { k: t(locale, 'responseTime'), v: contact.responseTime },
-  ].filter(Boolean) as { k: string; v: string }[]
-
   return (
     <Section id="contact" title={title}>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="max-w-2xl">
-          <p className="font-display t-1">
-            {contact.headline}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+        <div>
+          <p className="t-lead max-w-2xl text-body">
+            {contact.headline} {contact.blurb}
           </p>
-          {contact.blurb && (
-            <p className="t-lead mt-5 text-body">{contact.blurb}</p>
-          )}
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <CopyEmail email={site.email} locale={locale} />
-            {site.resumeUrl && (
-              <a
-                href={site.resumeUrl}
-                className="btn-ghost inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
-                </svg>
-                {t(locale, 'downloadCv')}
-              </a>
-            )}
           </div>
-
-          {assistantEnabled() && (
-            <p className="mt-5 text-sm">
-              <AskButton label={t(locale, 'askOpen')} />
-            </p>
-          )}
-
-          {socials.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              {socials.map((s) => (
-                <li key={s.href}>
-                  <a
-                    {...outbound(s.href)}
-                    className="tap gap-2 text-sm font-medium text-body transition-colors hover:text-accent"
-                  >
-                    <SocialIcon platform={s.platform} className="size-4 text-muted" />
-                    {s.label}
-                    <span aria-hidden="true" className="text-muted">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            {site.resumeUrl && (
+              <li>
+                <a href={site.resumeUrl} className="ed-link">
+                  {t(locale, 'downloadCv')}
+                </a>
+              </li>
+            )}
+            {socials.map((s) => (
+              <li key={s.href}>
+                <a {...outbound(s.href)} className="ed-link">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            {assistantEnabled() && (
+              <li>
+                <AskButton label={t(locale, 'askOpen')} />
+              </li>
+            )}
+          </ul>
         </div>
 
-        <div className="space-y-5 self-start">
-          <dl className="divide-y divide-border border-t border-text">
-            {details.map((d) => (
-              <div key={d.k} className="py-4">
-                <dt className={EYEBROW}>{d.k}</dt>
-                <dd className="mt-1.5 text-base font-medium">{d.v}</dd>
-              </div>
-            ))}
-          </dl>
+        <div>
           {contact.formspreeId && (
             <ContactForm
               formId={contact.formspreeId}

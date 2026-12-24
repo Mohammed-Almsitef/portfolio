@@ -1,18 +1,8 @@
 {
   "order": [
     {
-      "key": "about",
-      "label": "نبذة عني",
-      "visible": true
-    },
-    {
       "key": "projects",
       "label": "المشاريع",
-      "visible": true
-    },
-    {
-      "key": "skills",
-      "label": "المهارات",
       "visible": true
     },
     {
@@ -21,9 +11,19 @@
       "visible": true
     },
     {
+      "key": "skills",
+      "label": "المهارات",
+      "visible": true
+    },
+    {
       "key": "teaching",
       "label": "التدريس",
       "visible": false
+    },
+    {
+      "key": "about",
+      "label": "نبذة عني",
+      "visible": true
     },
     {
       "key": "contact",

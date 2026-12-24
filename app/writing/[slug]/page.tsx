@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
 import PostBody from '@/components/PostBody'
-import ScrollProgress from '@/components/ScrollProgress'
 import { DraftBadge, formatDate } from '@/components/Writing'
 import { getPost, getPosts, getSite } from '@/lib/content'
 import { t } from '@/lib/locale'
@@ -33,7 +32,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div>
-      <ScrollProgress />
       <SiteHeader
         siteName={site.name}
         resumeUrl={site.resumeUrl || undefined}

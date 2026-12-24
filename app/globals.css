@@ -49,8 +49,8 @@
   --color-accent-alt: #4f46e5;
 
   --font-sans:
-    var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    var(--font-plex), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root {
@@ -398,7 +398,7 @@ body::before {
  * size, so it gets a little more line height to stay readable.
  */
 [lang='ar'] {
-  font-family: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-plex), system-ui, sans-serif;
   line-height: 1.85;
 }
 
@@ -424,7 +424,7 @@ body::before {
  * the `.font-mono` rule: same specificity, so source order decides.
  */
 [lang='ar'] .mono-label {
-  font-family: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-plex), system-ui, sans-serif;
   direction: inherit;
   unicode-bidi: normal;
   letter-spacing: normal;
@@ -996,11 +996,11 @@ textarea {
  * Arabic type: Cairo for display, IBM Plex Sans Arabic for text.
  * -------------------------------------------------------------------- */
 [lang='ar'] {
-  font-family: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-plex), system-ui, sans-serif;
   line-height: 1.9;
 }
 [lang='ar'] .font-display {
-  font-family: var(--font-arabic-display), var(--font-serif);
+  font-family: var(--font-arabic), var(--font-serif);
   font-style: normal;
   letter-spacing: 0;
 }
@@ -1012,104 +1012,11 @@ textarea {
 [lang='ar'] .t-4 { line-height: 1.55; }
 [lang='ar'] .t-lead { line-height: 1.95; }
 [lang='ar'] .mono-label {
-  font-family: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-plex), system-ui, sans-serif;
 }
 [lang='ar'] .post-body h2,
 [lang='ar'] .post-body h3 {
-  font-family: var(--font-arabic-display), var(--font-serif);
-}
-
-/* ======================================================================
- * Navy covers
- *
- * Like the deck, which opens and closes on a navy cover: the hero and Contact
- * are navy, everything between them is light. A band re-declares the palette
- * for everything inside it, so text, rules, buttons and drawings all follow
- * without per-component changes.
- * ==================================================================== */
-main > .band:is(#top, #contact) {
-  --color-bg: #16233a;
-  --color-surface: #1c2c47;
-  --color-elevated: #233552;
-  --color-border: #2c3e5c;
-  --color-border-strong: #44546f;
-  --color-text: #f4f1e8;
-  --color-body: #d5dde8;
-  --color-muted: #9aaac4;
-  --accent-tone: 240 110 66;
-  --outline: #7386a6;
-  --tone-blue: var(--d-tone-blue);
-  --tone-violet: var(--d-tone-violet);
-  --tone-purple: var(--d-tone-purple);
-  --tone-cyan: var(--d-tone-cyan);
-  --tone-teal: var(--d-tone-teal);
-  --tone-emerald: var(--d-tone-emerald);
-  --tone-lime: var(--d-tone-lime);
-  --tone-amber: var(--d-tone-amber);
-  --tone-rose: var(--d-tone-rose);
-  /* Re-declared: inherited, it would keep the page's dark teal. */
-  --tone-status: var(--d-tone-emerald);
-  background: var(--color-bg);
-  color: var(--color-text);
-}
-/* Between the covers, sections alternate cream and off-white: enough to mark
-   where one ends, without a jump in brightness. A faint edge helps the step. */
-:root:not([data-theme='dark']) main > .section:nth-of-type(odd):not(#contact) {
-  --color-bg: #fcfbf8;
-  --color-surface: #ffffff;
-  background: var(--color-bg);
-  box-shadow:
-    inset 0 1px 0 var(--color-border),
-    inset 0 -1px 0 var(--color-border);
-}
-:root[data-theme='dark'] main > .section:nth-of-type(odd):not(#contact) {
-  --color-bg: #1b212b;
-  background: var(--color-bg);
-}
-/* The rule above each section belongs to the page rhythm, not to a band:
-   between two different grounds it would read as a stray line. */
-main > .section > div > div {
-  border-top-width: 0;
-}
-/* In dark mode the page is charcoal and the covers drop below it, keeping a
-   little of the navy, with a faint edge where they meet. */
-:root[data-theme='dark'] main > .band:is(#top, #contact) {
-  --color-bg: #0c1119;
-  --color-surface: #141b26;
-  --color-elevated: #1c2531;
-  --color-border: #283241;
-  --color-border-strong: #465265;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.05),
-    inset 0 -1px 0 rgb(255 255 255 / 0.05);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) main > .band:is(#top, #contact) {
-    --color-bg: #0c1119;
-    --color-surface: #141b26;
-    --color-elevated: #1c2531;
-    --color-border: #283241;
-    --color-border-strong: #465265;
-  }
-}
-/* The simulation panel keeps the page's own palette inside a navy band:
-   its canvas reads its colours from the page, not from the band. */
-:root:not([data-theme='dark']) main > .band:is(#top, #contact) .paper {
-  --color-bg: #f4f1e8;
-  --color-surface: #fbfaf6;
-  --color-elevated: #ece8dc;
-  --color-border: #dedcd7;
-  --color-border-strong: #c3c0b9;
-  --color-text: #16233a;
-  --color-body: #3e4a5c;
-  --color-muted: #5b6980;
-  --accent-tone: 185 63 23;
-  --outline: #8e897e;
-  --tone-emerald: 31 106 114;
-  --tone-status: 31 106 114;
-  --tone-amber: 133 89 10;
-  --tone-rose: 185 63 23;
-  color: var(--color-text);
+  font-family: var(--font-arabic), var(--font-serif);
 }
 
 /* ======================================================================
@@ -1120,7 +1027,7 @@ main > .section > div > div {
  * tightened because a bold sans reads larger than a light serif.
  * ==================================================================== */
 :root {
-  --font-serif: var(--font-display), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --step-hero: clamp(2.75rem, 6.4vw, 5.5rem);
   --step-1: clamp(2rem, 4.2vw, 3.25rem);
   --step-2: clamp(1.75rem, 2.8vw, 2.375rem);
@@ -1147,7 +1054,7 @@ main > .section > div > div {
 [lang='ar'] .font-display,
 [lang='ar'] .post-body h2,
 [lang='ar'] .post-body h3 {
-  font-family: var(--font-arabic-display), var(--font-arabic), sans-serif;
+  font-family: var(--font-arabic), sans-serif;
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -1157,10 +1064,51 @@ main > .section > div > div {
 [lang='ar'] .t-3 { line-height: 1.5; }
 [lang='ar'] .t-4 { line-height: 1.6; }
 
-/* Drawn project covers: the same solid navy in both themes. */
-.cover-art {
-  background: #16233a;
+/* ======================================================================
+ * Plain
+ *
+ * White paper, navy ink, one typeface. Orange belongs to the logo and to
+ * hover and focus; nothing else is decorated and nothing moves on scroll.
+ * ==================================================================== */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-elevated: #f3f4f6;
+  --color-border: #d8dce2;
+  --color-border-strong: #a9b1bd;
+  --color-body: #2f3b4f;
+  --color-muted: #5a6677;
+  --outline: #808a99;
+  --step-hero: clamp(2.25rem, 4vw, 3.25rem);
+  --step-1: clamp(1.9rem, 3.2vw, 2.6rem);
+  --step-2: clamp(1.5rem, 2vw, 1.75rem);
+  --step-3: clamp(1.3rem, 1.7vw, 1.5rem);
+  --step-4: 1.125rem;
+  --step-lead: clamp(1.0625rem, 1.3vw, 1.1875rem);
 }
-:root[data-theme='dark'] .cover-art {
-  background: #1a2942;
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.t-hero { line-height: 1.1; }
+.t-1 { line-height: 1.15; }
+.t-4 { letter-spacing: 0; line-height: 1.4; }
+[lang='ar'] .font-display { font-weight: 600; }
+@layer components {
+  .btn-primary,
+  :root:not([data-theme='dark']) .btn-primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    background: rgb(var(--accent-tone));
+    color: var(--color-bg);
+    transform: none;
+  }
+  .ed-link {
+    text-decoration-color: var(--color-border-strong);
+  }
+  .ed-link:hover {
+    color: rgb(var(--accent-tone));
+  }
 }

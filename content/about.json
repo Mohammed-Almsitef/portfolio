@@ -3,9 +3,9 @@
   "photoOnPhones": true,
   "languages": "Arabic (native) · English (B1)",
   "paragraphs": [
-    "I'm a robotics and AI engineer at SWB, where I own the ROS 2 platform behind Manara, a service robot working with pilgrims at the Two Holy Mosques, and the software that runs our fleet of four robots.",
-    "My background is AI: I graduated with honors in Informatics Engineering (Artificial Intelligence) from the University of Aleppo in 2025, then taught myself robotics on the job. The problems I like most sit between the two: making autonomy work on real hardware, with weak actuators, limited sensors and networks that drop out.",
-    "I also design ROS 2 course material (the BurgerBot at the top of this page comes from it) and build tools like ps4_teleop."
+    "I studied Informatics Engineering at the University of Aleppo, specialising in artificial intelligence, and graduated with honors in 2025. I joined SWB in June 2025 and learned robotics on the job.",
+    "Today I'm the lead developer of the ROS 2 package that runs our four robots. The problems I like most are the ones you only find on real hardware: weak motors, limited sensors and networks that drop out.",
+    "I also design ROS 2 course material. The small robot in the simulation above comes from it."
   ],
   "stats": [
     {

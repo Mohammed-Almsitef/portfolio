@@ -1,5 +1,5 @@
 import { getEducation, getExperience, getPublications } from '@/lib/content'
-import Section from './Section'
+import Section, { Row } from './Section'
 import { outbound } from '@/lib/links'
 import { t, type Locale } from '@/lib/locale'
 import { BLOCK_HEADING } from '@/lib/styles'
@@ -43,61 +43,57 @@ export default async function Experience({
     <Section id="experience" title={title}>
       <ol className="space-y-14">
         {experience.map((job) => (
-          <li key={`${job.company}-${job.period}`} className="relative">
-
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <h3 className="font-display t-3">
-                {job.role} <span className="font-normal text-muted">·</span>{' '}
-                {job.companyUrl ? (
-                  <a
-                    {...outbound(job.companyUrl)}
-                    className="ed-link"
-                  >
-                    {job.company}
-                  </a>
-                ) : (
-                  <span>{job.company}</span>
-                )}
-              </h3>
-              <span className="text-sm text-muted">
-                {job.period}
-              </span>
-            </div>
-
-            <p className="t-lead mt-3 max-w-3xl text-body">{job.description}</p>
-
-            <ul className="mt-8 grid max-w-5xl list-disc gap-x-14 gap-y-5 ps-5 marker:text-accent md:grid-cols-2">
-              {job.highlights.map((h, i) => (
-                <li key={i} className="ps-1 leading-relaxed text-body">
-                  {h}
-                </li>
-              ))}
-            </ul>
+          <li key={`${job.company}-${job.period}`}>
+            <Row
+              side={
+                <>
+                  <h3 className="font-display t-4">{job.role}</h3>
+                  <p className="mt-1">
+                    {job.companyUrl ? (
+                      <a {...outbound(job.companyUrl)} className="ed-link">
+                        {job.company}
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                  </p>
+                  <p className="text-muted">{job.period}</p>
+                </>
+              }
+            >
+              <ul className="max-w-2xl list-disc space-y-3 ps-5 marker:text-muted">
+                {job.highlights.map((h, i) => (
+                  <li key={i} className="leading-relaxed text-body">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </Row>
           </li>
         ))}
       </ol>
 
       {education.length > 0 && (
-        <div className="mt-20">
-          <SubHeading>{t(locale, 'education')}</SubHeading>
-          <ul className="divide-y divide-border border-y border-border">
-            {education.map((e) => {
-              const [institution, ...rest] = e.school.split(' · ')
-              return (
-                <li key={e.degree} className="grid gap-1 py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-8">
-                  <p className="text-sm text-muted">{e.period}</p>
-                  <div>
-                  <p className="font-display t-4">{e.degree}</p>
-                  <p className="mt-1.5 text-sm text-body">
-                    <span>{institution}</span>
-                    {rest.length > 0 && <span className="block text-muted">{rest.join(' · ')}</span>}
-                  </p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+        <ul className="mt-14 space-y-8">
+          {education.map((e) => {
+            const [institution, ...rest] = e.school.split(' · ')
+            return (
+              <li key={e.degree}>
+                <Row
+                  side={
+                    <>
+                      <h3 className="font-display t-4">{institution}</h3>
+                      <p className="mt-1 text-muted">{e.period}</p>
+                    </>
+                  }
+                >
+                  <p>{e.degree}</p>
+                  {rest.length > 0 && <p className="mt-1 text-muted">{rest.join(', ')}</p>}
+                </Row>
+              </li>
+            )
+          })}
+        </ul>
       )}
 
       {publications.length > 0 && (

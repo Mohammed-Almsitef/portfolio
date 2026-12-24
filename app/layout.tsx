@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Cairo, Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Space_Grotesk } from 'next/font/google'
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { getAppearance, getSite } from '@/lib/content'
 import { alternatesFor } from '@/lib/metadata'
 import './globals.css'
 
-const geist = Geist({
+// One family for everything: IBM Plex, drawn for Latin and Arabic together, so
+// both languages look like the same site.
+const sans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-geist',
+  weight: ['400', '500', '600'],
+  variable: '--font-plex',
   display: 'swap',
 })
-// Geist carries no Arabic glyphs, so Arabic would fall back to whatever the
+// The Latin cut carries no Arabic glyphs, so Arabic would fall back to whatever the
 // device happens to have — usually something that clashes badly with the rest
 // of the page. Subsetted to Arabic only, and applied via [lang='ar'], so
 // English visitors never download it.
@@ -23,26 +26,10 @@ const arabic = IBM_Plex_Sans_Arabic({
   preload: false,
 })
 
-// The Arabic display face: a modern geometric sans, the counterpart of Space
-// Grotesk and close to the Dubai face of the course slides.
-const arabicDisplay = Cairo({
-  subsets: ['arabic'],
-  variable: '--font-arabic-display',
-  display: 'swap',
-  preload: false,
-})
-
-// The display face: headings, the name, figures.
-const display = Space_Grotesk({
+const mono = IBM_Plex_Mono({
   subsets: ['latin'],
-  // Variable font: all weights from one file.
-  variable: '--font-display',
-  display: 'swap',
-})
-
-const mono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
+  weight: ['400', '500'],
+  variable: '--font-plex-mono',
   display: 'swap',
   // Only small labels use it; it should not compete with the headline font.
   preload: false,
@@ -52,7 +39,7 @@ const mono = Geist_Mono({
 export const viewport: Viewport = {
   themeColor: [
     // Follows the site's default (light), not the device's preference.
-    { color: '#f4f1e8' },
+    { color: '#ffffff' },
   ],
 }
 
@@ -117,7 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       // Also server-rendered, so the first paint is the default theme even
       // before (or without) the script below, whatever the device prefers.
       data-theme={defaultTheme}
-      className={`${geist.variable} ${display.variable} ${mono.variable} ${arabic.variable} ${arabicDisplay.variable}`}
+      className={`${sans.variable} ${mono.variable} ${arabic.variable}`}
     >
       <head>
         {/*
