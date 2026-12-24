@@ -25,8 +25,8 @@ function Cover({ p, sizes, className }: { p: Project; sizes: string; className: 
 }
 
 /**
- * Selected work as an editorial index: one row per project — number and
- * year, title, summary, the stack in a line — with the cover beside it. The
+ * Selected work as an editorial index: one row per project — year,
+ * title, summary, the stack in a line — with the cover beside it. The
  * whole row is the link to the case study.
  *
  * The first project leads with a large picture when it has a real one; a
@@ -48,17 +48,13 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                 style={{ '--tone': `var(--tone-${p.tone})` } as React.CSSProperties}
                 className={`group relative grid gap-6 py-9 md:gap-10 ${
                   lead
-                    ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] xl:items-center'
+                    ? ''
                     : 'md:grid-cols-[minmax(0,1fr)_20rem]'
                 }`}
               >
-                <div className={`min-w-0 ${lead ? 'xl:order-none order-last' : 'max-md:order-last'}`}>
-                  <p className="flex items-baseline gap-3 font-mono text-sm text-muted">
-                    <span>{String(i + 1).padStart(2, '0')}</span>
-                    <span aria-hidden="true">/</span>
-                    <span>{p.year}</span>
-                  </p>
-                  <h3 className={`font-display mt-3 ${lead ? 't-2' : 't-3'}`}>
+                <div className={`min-w-0 ${lead ? 'order-last' : 'max-md:order-last'}`}>
+                  <p className="text-sm text-muted">{p.year}</p>
+                  <h3 className={`font-display mt-2 ${lead ? 't-2' : 't-3'}`}>
                     {/* Stretched link: the whole row opens the case study. */}
                     <Link
                       href={localePath(locale, `/projects/${p.slug}`)}
@@ -67,7 +63,7 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                       {p.title}
                     </Link>
                   </h3>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-body max-md:line-clamp-3">{p.summary}</p>
+                  <p className="mt-4 max-w-3xl leading-relaxed text-body max-md:line-clamp-3">{p.summary}</p>
                   <p className="mt-4 text-sm text-muted">{p.tags.slice(0, 5).join(' · ')}</p>
                   <div className="relative mt-5 flex flex-wrap items-center gap-5 text-sm">
                     <span className="pointer-events-none font-medium text-text">
@@ -92,7 +88,7 @@ export default async function Projects({ title, locale = 'en' }: { title: string
                   p={p}
                   sizes={
                     lead
-                      ? '(max-width: 1280px) 100vw, 680px'
+                      ? '(max-width: 1024px) 100vw, 970px'
                       : '(max-width: 768px) 100vw, 320px'
                   }
                   className="aspect-[16/9] w-full self-start overflow-hidden rounded-lg border border-border bg-elevated transition-transform duration-500 group-hover:scale-[1.015]"

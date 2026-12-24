@@ -4,23 +4,17 @@ import { notFound } from 'next/navigation'
 import { arabicEnabled, getProjects, getSite } from '@/lib/content'
 import { dir, localePath, t, type Locale } from '@/lib/locale'
 import Footer from '@/components/Footer'
-import Logo from '@/components/Logo'
+import SiteHeader from '@/components/SiteHeader'
 import { outbound } from '@/lib/links'
-import LanguageSwitch from '@/components/LanguageSwitch'
 import ProjectClip from '@/components/ProjectClip'
 import ProjectVisual from '@/components/ProjectVisual'
 import ScrollProgress from '@/components/ScrollProgress'
 import FlowDiagram from '@/components/FlowDiagram'
 import CaseToc from '@/components/CaseToc'
 import CopyEmail from '@/components/CopyEmail'
-import ThemeToggle from '@/components/ThemeToggle'
 import ExternalGlyph from '@/components/ExternalGlyph'
 import VideoEmbed from '@/components/VideoEmbed'
 import { BLOCK_HEADING } from '@/lib/styles'
-
-/** The two source/demo links under the title, which share one treatment. */
-const TONE_LINK =
-  'mono-label tap gap-1 font-mono text-xs text-[rgb(var(--tone))] underline-offset-4 hover:underline'
 
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -79,6 +73,7 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
 
   const index = projects.findIndex((p) => p.slug === slug)
   const next = projects[(index + 1) % projects.length]
+  const photo = Boolean(project.clip || project.videoUrl || project.image)
 
   return (
     <div
@@ -89,139 +84,97 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
     >
       <ScrollProgress />
 
-      <header data-print-hide className="sticky top-0 z-40 border-b border-border bg-bg/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-          <Link
-            href={localePath(locale)}
-            aria-label={site.name}
-            className="tap items-center gap-2.5 text-[0.9375rem] font-semibold tracking-tight transition-colors hover:text-accent"
+      <SiteHeader
+        siteName={site.name}
+        resumeUrl={site.resumeUrl || undefined}
+        back={{ href: localePath(locale, '/#projects'), label: t(locale, 'allProjects') }}
+        locale={locale}
+        languageHrefs={hasArabic ? languageHrefs : undefined}
+      />
+
+      <main id="main" className="mx-auto max-w-page px-6 pb-24 pt-14 md:pt-20">
+        <div className={photo ? '' : 'grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14'}>
+          <div>
+            <p className="text-sm text-muted">{project.year}</p>
+            <h1 className="font-display t-1 mt-3">{project.title}</h1>
+            <p className="t-lead mt-5 max-w-3xl text-body">{project.summary}</p>
+          </div>
+
+          {/* Proof it runs, before any of the prose. A real picture or clip
+              gets the full width; a drawing is not worth that much room. */}
+          <div
+            className={photo ? 'mt-10' : ''}
+            style={{ '--tone': `var(--tone-${project.tone})` } as React.CSSProperties}
           >
-            <Logo id="case-study-logo" weight="medium" className="h-9 w-auto shrink-0" />
-            {/* Same trade as the site nav: on a phone the mark stands alone
-                rather than wrapping the name onto two lines. */}
-            <span className="hidden truncate sm:inline">{site.name}</span>
-          </Link>
-          {/* The case study has its own header rather than the site nav, so the
-              switch has to be repeated here — otherwise a reader who lands on a
-              project from search has no way to change language. */}
-          <div className="flex items-center gap-3">
-            <Link
-              href={localePath(locale, '/#projects')}
-              className="tap gap-1.5 whitespace-nowrap text-sm text-muted transition-colors hover:text-accent"
-            >
-              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-                ←
-              </span>
-              {t(locale, 'allProjects')}
-            </Link>
-            {site.resumeUrl && (
-              <a
-                href={site.resumeUrl}
-                className="btn-ghost hidden h-9 items-center rounded-lg px-3 text-sm font-medium sm:inline-flex"
-              >
-                {t(locale, 'cv')}
-              </a>
+            {project.clip ? (
+              <ProjectClip
+                src={project.clip}
+                poster={project.image}
+                title={project.title}
+                className="aspect-[16/9] w-full rounded-lg border border-border"
+              />
+            ) : project.videoUrl ? (
+              <VideoEmbed url={project.videoUrl} title={project.title} />
+            ) : project.image ? (
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1232px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            ) : (
+              <ProjectVisual
+                kind={project.visual}
+                tone={project.tone}
+                className="aspect-[16/9] w-full rounded-lg border border-border"
+              />
             )}
-            {hasArabic && <LanguageSwitch locale={locale} hrefs={languageHrefs} />}
-            <ThemeToggle />
           </div>
         </div>
-      </header>
 
-      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-14 md:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
-        <div>
-          <p className="font-mono text-sm text-muted">
-            <span className="text-[rgb(var(--tone))]">{String(index + 1).padStart(2, '0')}</span> ·{' '}
-            {project.year}
-          </p>
-
-          <h1 className="font-display t-1 mt-4">
-            {project.title}
-          </h1>
-
-          <p className="t-lead mt-6 text-body">{project.summary}</p>
-
-          {/* Role first: on a team project the reader needs to know which
-              part was mine before reading anything else. */}
-          <dl className="mt-7 grid gap-x-8 gap-y-4 border-t border-border pt-6 text-sm sm:grid-cols-[auto_1fr]">
-            {project.role && (
-              <div className="sm:col-span-2">
-                <dt className="text-sm text-muted">{t(locale, 'myRole')}</dt>
-                <dd className="mt-1 leading-relaxed">{project.role}</dd>
-              </div>
+        {/* Role first: on a team project the reader needs to know which part
+            was mine before reading anything else. */}
+        <dl className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          {project.role && (
+            <div>
+              <dt className="text-sm text-muted">{t(locale, 'myRole')}</dt>
+              <dd className="mt-1 leading-relaxed">{project.role}</dd>
+            </div>
+          )}
+          <div>
+            <dt className="text-sm text-muted">{t(locale, 'factStack')}</dt>
+            <dd className="mt-1 leading-relaxed">{project.tags.slice(0, 5).join(' · ')}</dd>
+            {(project.repoUrl || project.liveUrl) && (
+              <dd className="mt-3 flex flex-wrap gap-5 text-sm font-medium">
+                {project.repoUrl && (
+                  <a {...outbound(project.repoUrl)} className="ed-link">
+                    {t(locale, 'source')} <ExternalGlyph />
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a {...outbound(project.liveUrl)} className="ed-link">
+                    {t(locale, 'liveDemo')} <ExternalGlyph />
+                  </a>
+                )}
+              </dd>
             )}
-            <div>
-              <dt className="text-sm text-muted">{t(locale, 'factYear')}</dt>
-              <dd className="mt-1 whitespace-nowrap">{project.year}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted">{t(locale, 'factStack')}</dt>
-              <dd className="mt-1">{project.tags.slice(0, 5).join(' · ')}</dd>
-            </div>
-          </dl>
-          {(project.repoUrl || project.liveUrl) && (
-            <div className="mt-5 flex flex-wrap gap-5">
-              {project.repoUrl && (
-                <a {...outbound(project.repoUrl)} className={TONE_LINK}>
-                  {t(locale, 'source')} <ExternalGlyph />
-                </a>
-              )}
-              {project.liveUrl && (
-                <a {...outbound(project.liveUrl)} className={TONE_LINK}>
-                  {t(locale, 'liveDemo')} <ExternalGlyph />
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Proof it runs, before any of the prose. A self-hosted clip is the
-            strongest form of that, so it wins over an embed or the art. */}
-        <div style={{ '--tone': `var(--tone-${project.tone})` } as React.CSSProperties}>
-          {project.clip ? (
-            <ProjectClip
-              src={project.clip}
-              poster={project.image}
-              title={project.title}
-              className="aspect-[16/9] w-full rounded-2xl border border-border"
-            />
-          ) : project.videoUrl ? (
-            <VideoEmbed url={project.videoUrl} title={project.title} />
-          ) : project.image ? (
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border">
-              <Image
-                src={project.image}
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          ) : (
-            <ProjectVisual
-              kind={project.visual}
-              tone={project.tone}
-              className="aspect-[16/9] w-full rounded-2xl border border-border"
-            />
-          )}
-        </div>
-        </div>
+          </div>
+        </dl>
 
         {/* Outcomes first: a reader deciding whether to keep going gets the
             payoff before the narrative. */}
         {project.results.length > 0 && (
-          <section aria-labelledby="key-results" className="mt-14">
-            <h2 id="key-results" className={`${BLOCK_HEADING} text-[rgb(var(--tone))]`}>
+          <section aria-labelledby="key-results" className="mt-12 border-t border-border pt-8">
+            <h2 id="key-results" className={BLOCK_HEADING}>
               {t(locale, 'highlights')}
             </h2>
-            <ul className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
+            <ul className="grid gap-x-10 gap-y-5 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
               {project.results.map((r, i) => (
-                <li
-                  key={i}
-                  className="highlight-card glass glow-border rounded-2xl p-5 text-[0.9375rem] leading-relaxed text-body [border-top:2px_solid_var(--color-text)]"
-                >
+                <li key={i} className="leading-relaxed text-body">
                   {r}
                 </li>
               ))}
@@ -229,7 +182,7 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
           </section>
         )}
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+        <div className="mt-14 grid gap-12 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <article className="space-y-12">
             <Block id="problem" title={t(locale, 'theProblem')}>
               <p className="leading-relaxed text-body md:text-[1.0625rem]">{project.problem}</p>
@@ -275,9 +228,15 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
           <Link
             href={localePath(locale, `/projects/${next.slug}`)}
             style={{ '--tone': `var(--tone-${next.tone})` } as React.CSSProperties}
-            className="glass glow-border group flex flex-col overflow-hidden rounded-2xl"
+            className="glass glow-border group flex flex-col overflow-hidden rounded-lg"
           >
-            <ProjectVisual kind={next.visual} tone={next.tone} className="h-48" />
+            {next.image ? (
+              <div className="relative aspect-[16/9]">
+                <Image src={next.image} alt="" fill sizes="(max-width: 768px) 100vw, 610px" className="object-cover" />
+              </div>
+            ) : (
+              <ProjectVisual kind={next.visual} tone={next.tone} className="aspect-[16/9] w-full" />
+            )}
             <div className="p-6">
               <p className="text-sm text-muted">{t(locale, 'nextProject')}</p>
               <p className="mt-1.5 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
@@ -289,13 +248,13 @@ export default async function ProjectPage({ slug, locale }: { slug: string; loca
             </div>
           </Link>
 
-          <div className="glass flex flex-col justify-center rounded-2xl p-6 md:p-8">
+          <div className="glass flex flex-col justify-center rounded-lg p-6 md:p-8">
             <p className="text-xl font-semibold tracking-tight">{t(locale, 'ctaTitle')}</p>
             <p className="mt-2 text-sm leading-relaxed text-body">{t(locale, 'ctaBody')}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <CopyEmail email={site.email} locale={locale} />
               {site.resumeUrl && (
-                <a href={site.resumeUrl} className="btn-ghost rounded-xl px-5 py-3 text-sm font-medium">
+                <a href={site.resumeUrl} className="btn-ghost rounded-lg px-5 py-3 text-sm font-medium">
                   {t(locale, 'downloadCv')}
                 </a>
               )}

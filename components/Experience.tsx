@@ -6,7 +6,7 @@ import { BLOCK_HEADING } from '@/lib/styles'
 import ExternalGlyph from './ExternalGlyph'
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className={`${BLOCK_HEADING} text-muted`}>{children}</h3>
+  return <h3 className={`${BLOCK_HEADING}`}>{children}</h3>
 }
 
 /**
@@ -21,7 +21,7 @@ function Entry({ when, children }: { when: string; children: React.ReactNode }) 
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       {children}
-      <span className="font-mono text-sm text-muted">{when}</span>
+      <span className="text-sm text-muted">{when}</span>
     </li>
   )
 }
@@ -59,7 +59,7 @@ export default async function Experience({
                   <span>{job.company}</span>
                 )}
               </h3>
-              <span className="font-mono text-sm text-muted">
+              <span className="text-sm text-muted">
                 {job.period}
               </span>
             </div>
@@ -85,7 +85,7 @@ export default async function Experience({
               const [institution, ...rest] = e.school.split(' · ')
               return (
                 <li key={e.degree} className="grid gap-1 py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-8">
-                  <p className="font-mono text-sm text-muted">{e.period}</p>
+                  <p className="text-sm text-muted">{e.period}</p>
                   <div>
                   <p className="font-display t-4">{e.degree}</p>
                   <p className="mt-1.5 text-sm text-body">

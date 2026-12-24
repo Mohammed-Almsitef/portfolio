@@ -24,8 +24,8 @@ export default async function Footer({ locale = 'en' }: { locale?: Locale }) {
 
   return (
     <footer data-print-hide className="border-t border-border">
-      <div className="mx-auto grid max-w-page gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-page grid-cols-2 gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <a href={home} className="inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold tracking-tight">
             <Logo id="footer-logo" weight="small" className="h-8 w-auto shrink-0" />
             {site.name}

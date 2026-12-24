@@ -34,7 +34,7 @@ export default function VideoEmbed({ url, title }: { url: string; title: string 
   }
 
   return (
-    <div className="glass aspect-video w-full overflow-hidden rounded-2xl">
+    <div className="glass aspect-video w-full overflow-hidden rounded-lg">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${id}`}
         title={`${title} — demo video`}

@@ -1,7 +1,6 @@
 import { getAbout, getExperience, getSite } from '@/lib/content'
 import AskButton from './AskButton'
 import { assistantEnabled } from '@/lib/assistant/config'
-import CountUp from './CountUp'
 import SlamViewport from './SlamViewport'
 import { simLabels } from '@/lib/simLabels'
 import { localePath, t, type Locale } from '@/lib/locale'
@@ -26,7 +25,7 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
     <section id="top" className="band relative">
       {/* Text and robot side by side on a laptop, both above the fold; on a
           phone the robot follows the buttons, and the figures come last. */}
-      <div className="mx-auto grid max-w-page gap-x-14 gap-y-10 px-6 pb-14 pt-28 md:pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-32">
+      <div className="mx-auto grid max-w-page gap-x-14 gap-y-10 px-6 pb-14 pt-24 md:pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-28">
         <div className="min-w-0">
           {current && (
             <p className="hero-in flex items-start gap-x-2 text-sm text-muted">
@@ -60,13 +59,13 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
 
             {/* One primary action, the CV beside it, contact as a quiet link. */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn-primary flex-1 whitespace-nowrap rounded-full px-5 py-3 text-center text-sm font-medium sm:flex-none sm:px-6">
+              <a href="#projects" className="btn-primary flex-1 whitespace-nowrap rounded-lg px-5 py-3 text-center text-sm font-medium sm:flex-none sm:px-6">
                 {t(locale, 'viewMyWork')}
               </a>
               {site.resumeUrl && (
                 <a
                   href={site.resumeUrl}
-                  className="btn-ghost inline-flex flex-1 whitespace-nowrap items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-medium sm:flex-none sm:px-5"
+                  className="btn-ghost inline-flex flex-1 whitespace-nowrap items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium sm:flex-none sm:px-5"
                 >
                   {t(locale, 'downloadCv')}
                   <span className="hidden text-xs text-muted sm:inline">{t(locale, 'cvMeta')}</span>
@@ -87,7 +86,6 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
             <SlamViewport labels={labels} />
           </div>
           <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
-            <span className="font-display text-base italic text-text">Fig. 1</span>
             <span>{t(locale, 'simCaption')}</span>
             <a href={localePath(locale, '/demo')} className="ed-link font-medium text-text">
               {t(locale, 'tryDemo')}
@@ -100,8 +98,8 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
           <dl className="grid grid-cols-3 border-t border-border">
             {about.stats.map((st) => (
               <div key={st.label} className="border-e border-border py-5 pe-4 last:border-e-0 [&:not(:first-child)]:ps-4">
-                <dd dir="ltr" className="font-display t-1 w-fit tabular-nums">
-                  <CountUp value={st.value} />
+                <dd dir="ltr" className="font-display t-2 w-fit tabular-nums">
+                  {st.value}
                 </dd>
                 <dt className="mt-2 text-sm leading-snug text-muted">{st.label}</dt>
               </div>

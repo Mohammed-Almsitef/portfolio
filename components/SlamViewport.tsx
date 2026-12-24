@@ -487,7 +487,7 @@ export default function SlamViewport({ labels }: { labels: SlamLabels }) {
   }, [])
 
   return (
-    <figure className="slam-panel glass relative overflow-hidden rounded-2xl">
+    <figure className="slam-panel glass relative overflow-hidden rounded-lg">
       {/* Title bar, in the manner of an RViz window. */}
       <figcaption className="mono-label flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 font-mono text-xs text-muted">
         <span className="flex min-w-0 items-center gap-2">

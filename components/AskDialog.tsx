@@ -193,7 +193,7 @@ export default function AskDialog({ locale, email }: { locale: Locale; email: st
             <button
               type="submit"
               disabled={busy || !draft.trim()}
-              className="btn-primary shrink-0 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              className="btn-primary shrink-0 rounded-lg px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               {t(locale, 'askSend')}
             </button>

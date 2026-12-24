@@ -21,10 +21,10 @@ export default function NotFound() {
           {t('en', 'nfBody')}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="btn-primary rounded-xl px-6 py-3 text-sm font-semibold">
+          <Link href="/" className="btn-primary rounded-lg px-6 py-3 text-sm font-semibold">
             {t('en', 'nfHome')}
           </Link>
-          <Link href="/#projects" className="btn-ghost rounded-xl px-6 py-3 text-sm font-medium">
+          <Link href="/#projects" className="btn-ghost rounded-lg px-6 py-3 text-sm font-medium">
             {t('en', 'nfProjects')}
           </Link>
         </div>

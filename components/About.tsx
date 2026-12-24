@@ -2,7 +2,6 @@ import { getAbout, getContact, getSite } from '@/lib/content'
 import AboutPhoto from './AboutPhoto'
 import Section from './Section'
 import { t, type Locale } from '@/lib/locale'
-import { EYEBROW } from '@/lib/styles'
 
 export default async function About({
   title,
@@ -36,7 +35,7 @@ export default async function About({
           </div>
         )}
 
-        <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12">
+        <div>
           <div className="max-w-2xl space-y-5">
             {about.paragraphs.map((p, i) => (
               <p
@@ -51,30 +50,19 @@ export default async function About({
               </p>
             ))}
           </div>
-
-          {facts.length > 0 && (
-            <aside className="self-start border-t border-text pt-5">
-              <h3 className={EYEBROW}>{t(locale, 'quickFacts')}</h3>
-              <dl className="mt-4 divide-y divide-border">
-                {facts.map((f) => (
-                  <div key={f.k}>
-                    <dt className="pt-3 text-sm text-muted">{f.k}</dt>
-                    <dd className="mt-0.5 pb-3 text-base font-medium leading-snug">{f.v}</dd>
-                  </div>
-                ))}
-              </dl>
-              {site.resumeUrl && (
-                <a
-                  href={site.resumeUrl}
-                  className="mt-6 flex items-center justify-center gap-2 rounded-lg border border-border-strong px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-                >
-                  {t(locale, 'downloadCv')}
-                </a>
-              )}
-            </aside>
-          )}
         </div>
       </div>
+
+      {facts.length > 0 && (
+        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2 xl:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <dt className="text-sm text-muted">{f.k}</dt>
+              <dd className="mt-1 font-medium">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </Section>
   )
 }

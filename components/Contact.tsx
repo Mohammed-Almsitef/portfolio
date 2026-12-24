@@ -50,7 +50,7 @@ export default async function Contact({
             {site.resumeUrl && (
               <a
                 href={site.resumeUrl}
-                className="btn-ghost inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
+                className="btn-ghost inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />

@@ -37,7 +37,7 @@ export default async function OpenSource({
                 <span className="text-muted"> · </span>
                 {c.what}
               </h3>
-              <span className="mono-label font-mono text-xs text-muted">{c.status}</span>
+              <span className="text-sm text-muted">{c.status}</span>
             </div>
 
             <p className="mt-3 leading-relaxed text-body">{c.detail}</p>
@@ -47,7 +47,7 @@ export default async function OpenSource({
               {c.prUrl && (
                 <a
                   {...outbound(c.prUrl)}
-                  className="mono-label tap gap-1 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-text hover:underline"
+                  className="mono-label tap gap-1 text-sm text-muted underline-offset-4 transition-colors hover:text-text hover:underline"
                 >
                   {t(locale, 'viewPullRequest')} <ExternalGlyph />
                 </a>

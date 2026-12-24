@@ -49,14 +49,14 @@ export default function ContactForm({
 
   if (state === 'sent') {
     return (
-      <p role="status" className="glass rounded-2xl p-6 text-sm leading-relaxed text-body">
+      <p role="status" className="glass rounded-lg p-6 text-sm leading-relaxed text-body">
         {labels.sent}
       </p>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} className="glass space-y-4 rounded-2xl p-6" aria-label={labels.title}>
+    <form onSubmit={onSubmit} className="glass space-y-4 rounded-lg p-6" aria-label={labels.title}>
       <p className="font-semibold tracking-tight">{labels.title}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
@@ -92,7 +92,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="btn-primary rounded-xl px-6 py-3 text-sm font-semibold disabled:opacity-60"
+          className="btn-primary rounded-lg px-6 py-3 text-sm font-semibold disabled:opacity-60"
         >
           {state === 'sending' ? labels.sending : labels.send}
         </button>

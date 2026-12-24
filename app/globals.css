@@ -17,10 +17,10 @@
    * line, and a wider screen does not change that.
    *
    *   64rem = 1024px   the old value; a lot of empty margin past 1440px
-   *   80rem = 1280px   current
+   *   80rem = 1280px   current: real margins on a laptop
    *   90rem = 1440px   edge-to-edge on a 1512px laptop
    */
-  --container-page: 90rem;
+  --container-page: 80rem;
 
   --color-bg: #eef1f6;
   --color-surface: #ffffff;
@@ -431,16 +431,6 @@ body::before {
   text-transform: none;
 }
 
-/* Section numbers follow the manager's order: 01, 02, … */
-main {
-  counter-reset: section;
-}
-main > .section {
-  counter-increment: section;
-}
-.section-index::before {
-  content: counter(section, decimal-leading-zero) ' /';
-}
 
 /* The simulation's mode badge takes the colour of what the robot is doing. */
 .slam-mode[data-mode='navigating'],
@@ -1101,10 +1091,6 @@ main > .section > div > div {
     --color-border: #283241;
     --color-border-strong: #465265;
   }
-}
-/* Highlight cards: a navy cap on paper, the accent on navy (cream read harsh). */
-:root[data-theme='dark'] .highlight-card {
-  border-top-color: rgb(var(--accent-tone)) !important;
 }
 /* The simulation panel keeps the page's own palette inside a navy band:
    its canvas reads its colours from the page, not from the band. */

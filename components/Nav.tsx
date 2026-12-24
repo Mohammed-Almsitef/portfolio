@@ -86,21 +86,11 @@ export default function Nav({
   return (
     <header
       data-print-hide
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        // The open mobile panel needs a solid ground — at 80% opacity the hero
-        // headline reads straight through the menu items.
-        open ? 'bg-bg' : ''
-      }`}
+      // Always solid: the page beneath alternates navy and cream.
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg"
     >
-
-      <nav aria-label="Main" className="mx-auto max-w-page px-3 sm:px-4">
-        {/* Always a solid bar: the page beneath alternates navy and cream, and
-            a bare bar would be unreadable over one of them. */}
-        <div
-          className={`flex items-center justify-between gap-4 rounded-2xl px-3 transition-all duration-300 ${
-            !open ? 'glass nav-solid mt-3 py-2' : 'mt-1 border border-transparent py-3'
-          }`}
-        >
+      <nav aria-label="Main" className="mx-auto max-w-page px-6">
+        <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <a
               href="#top"
@@ -111,7 +101,7 @@ export default function Nav({
             >
               {/* The name is right beside it, so the mark is decoration to a
                   screen reader rather than a second copy of the same words. */}
-              <Logo id="nav-logo" weight="medium" className="h-9 w-auto shrink-0 sm:h-10" />
+              <Logo id="nav-logo" weight="medium" className="h-9 w-auto shrink-0" />
               {/* On a phone the mark carries the identity on its own, and the
                   words next to it are what pushed the availability dot and the
                   controls off the bar. The name returns as soon as there is room
@@ -131,7 +121,7 @@ export default function Nav({
                     className={`tap relative py-1 text-sm transition-colors after:absolute after:-bottom-0.5 after:start-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
                       active === l.href
                         ? 'text-text after:w-full'
-                        : 'text-muted after:w-0 hover:text-text hover:after:w-full'
+                        : 'text-body after:w-0 hover:text-text hover:after:w-full'
                     }`}
                   >
                     {l.label}

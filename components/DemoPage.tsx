@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import Logo from '@/components/Logo'
+import SiteHeader from '@/components/SiteHeader'
 import SlamViewport from '@/components/SlamViewport'
-import ThemeToggle from '@/components/ThemeToggle'
-import { getSite } from '@/lib/content'
+import { arabicEnabled, getSite } from '@/lib/content'
 import { dir, localePath, t, type Locale } from '@/lib/locale'
 import { simLabels } from '@/lib/simLabels'
 
@@ -12,7 +11,7 @@ import { simLabels } from '@/lib/simLabels'
  * what is running. Shareable on its own.
  */
 export default async function DemoPage({ locale }: { locale: Locale }) {
-  const site = await getSite(locale)
+  const [site, hasArabic] = await Promise.all([getSite(locale), arabicEnabled()])
   const steps = [
     ['demoStep1Title', 'demoStep1'],
     ['demoStep2Title', 'demoStep2'],
@@ -23,41 +22,15 @@ export default async function DemoPage({ locale }: { locale: Locale }) {
 
   return (
     <div dir={dir(locale)} lang={locale}>
-      <header data-print-hide className="sticky top-0 z-40 border-b border-border bg-bg/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-          <Link
-            href={localePath(locale)}
-            aria-label={site.name}
-            className="tap items-center gap-2.5 text-[0.9375rem] font-semibold tracking-tight hover:text-accent"
-          >
-            <Logo id="demo-logo" weight="medium" className="h-9 w-auto shrink-0" />
-            <span className="hidden sm:inline">{site.name}</span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link
-              href={localePath(locale)}
-              className="tap gap-1.5 whitespace-nowrap text-sm text-muted transition-colors hover:text-accent"
-            >
-              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-                ←
-              </span>
-              {t(locale, 'home')}
-            </Link>
-            {site.resumeUrl && (
-              <a
-                href={site.resumeUrl}
-                className="btn-ghost hidden h-9 items-center rounded-lg px-3 text-sm font-medium sm:inline-flex"
-              >
-                {t(locale, 'cv')}
-              </a>
-            )}
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-12 md:pt-16">
-        <p className="mono-label font-mono text-sm text-accent">{t(locale, 'demoKicker')}</p>
-        <h1 className="font-display t-1 mt-3 max-w-3xl ">
+      <SiteHeader
+        siteName={site.name}
+        resumeUrl={site.resumeUrl || undefined}
+        back={{ href: localePath(locale), label: t(locale, 'home') }}
+        locale={locale}
+        languageHrefs={hasArabic ? { en: '/demo', ar: '/ar/demo' } : undefined}
+      />
+      <main id="main" className="mx-auto max-w-page px-6 pb-24 pt-12 md:pt-16">
+        <h1 className="font-display t-1 max-w-3xl">
           {t(locale, 'demoTitle')}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">{t(locale, 'demoLead')}</p>
@@ -67,21 +40,21 @@ export default async function DemoPage({ locale }: { locale: Locale }) {
         </div>
 
         <h2 className="font-display t-3 mt-16">{t(locale, 'demoHow')}</h2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-6 grid gap-x-10 gap-y-8 border-t border-border pt-8 md:grid-cols-2 lg:grid-cols-3">
           {steps.map(([title, body], i) => (
-            <li key={title} className="glass rounded-2xl p-5">
+            <li key={title} >
               <p className="flex items-baseline gap-2 font-semibold tracking-tight">
-                <span className="font-mono text-xs text-accent">{i + 1}</span>
+                <span className="text-accent">{i + 1}</span>
                 {t(locale, title)}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-body">{t(locale, body)}</p>
+              <p className="mt-2 leading-relaxed text-body">{t(locale, body)}</p>
             </li>
           ))}
         </ol>
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">{t(locale, 'demoNote')}</p>
         <Link
           href={localePath(locale, '/#projects')}
-          className="btn-primary mt-8 inline-flex rounded-xl px-6 py-3 text-sm font-semibold"
+          className="btn-primary mt-8 inline-flex rounded-lg px-6 py-3 text-sm font-semibold"
         >
           {t(locale, 'demoCta')}
         </Link>

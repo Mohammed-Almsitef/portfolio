@@ -17,7 +17,7 @@ export default async function Writing({ title, locale = 'en' }: { title: string;
               href={`/writing/${p.slug}`}
               className="group grid gap-2 py-7 md:grid-cols-[9rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8"
             >
-              <p className="flex items-center gap-2 font-mono text-sm text-muted">
+              <p className="flex items-center gap-2 text-sm text-muted">
                 <time dateTime={p.date}>{formatDate(p.date)}</time>
               </p>
               <div>
