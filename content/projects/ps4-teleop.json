@@ -3,7 +3,7 @@
   "year": "2026",
   "tone": "violet",
   "visual": "gamepad",
-  "summary": "A ROS 2 package that drives a robot from a PS4 DualShock 4 controller over USB or Bluetooth. It works with wheeled (differential, holonomic, Ackermann), legged, drone and underwater robots, and has the safety behaviour a real robot needs built in.",
+  "summary": "A ROS 2 package that drives a robot from a PS4 DualShock 4 controller over USB or Bluetooth. It has modes for wheeled (differential, holonomic, Ackermann), legged, drone and underwater robots, and the safety behaviour a real robot needs is built in. Tested so far on real differential-drive robots.",
   "problem": "Driving a robot by hand is the first thing you do with it and the last thing you want to be unsafe. A generic joystick node publishes whatever the stick says: no deadman, no ramps, no reaction when the controller's battery dies or Bluetooth drops, and it keeps fighting Nav2 for the velocity topic even when nobody is driving.",
   "solution": "A teleop node that sits between the joy driver and the base controller (or twist_mux) and treats safety as the default: motion only while a deadman button is held, a latched e-stop, a watchdog on controller input, acceleration limits on every axis, and silence on the velocity topic when idle so autonomy can take over. Robot type and kinematics switch from the controller itself, with the light bar and rumble confirming the state.",
   "how": [
@@ -15,9 +15,9 @@
     "Publishes a few zeros then goes quiet when nobody is driving, so it coexists with Nav2 and twist_mux; Twist or TwistStamped chosen per ROS distro.",
     "Bluetooth tooling: udev rules and a one-time cable pairing, after which the PS button connects the controller to the robot."
   ],
-  "testing": "76 unit tests across the core state machine, kinematics, controller mapping and light bar, plus flake8 and pep257 checks in the ROS 2 test suite.",
+  "testing": "76 unit tests across the core state machine, kinematics, controller mapping and light bar, plus flake8 and pep257 checks in the ROS 2 test suite. Driven with a real controller on differential-drive robots; the other robot types have not been tried on hardware yet.",
   "results": [
-    "One teleop package that works across wheeled, legged, aerial and underwater robots without code changes.",
+    "Drives real differential-drive robots, with modes for other wheeled, legged, aerial and underwater robots in the same package.",
     "Safety behaviour (deadman, latched e-stop, watchdog, ramps) is the default rather than something each robot has to add."
   ],
   "lessons": [
