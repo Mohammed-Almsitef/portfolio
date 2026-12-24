@@ -1055,6 +1055,8 @@ main > .band:nth-of-type(odd) {
   --tone-lime: var(--d-tone-lime);
   --tone-amber: var(--d-tone-amber);
   --tone-rose: var(--d-tone-rose);
+  /* Re-declared: inherited, it would keep the page's dark teal. */
+  --tone-status: var(--d-tone-emerald);
   background: var(--color-bg);
   color: var(--color-text);
 }
@@ -1102,6 +1104,10 @@ main > .section > div > div {
   --color-muted: #5b6980;
   --accent-tone: 185 63 23;
   --outline: #8e897e;
+  --tone-emerald: 31 106 114;
+  --tone-status: 31 106 114;
+  --tone-amber: 133 89 10;
+  --tone-rose: 185 63 23;
   color: var(--color-text);
 }
 

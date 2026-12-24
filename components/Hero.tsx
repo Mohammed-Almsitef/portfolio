@@ -24,9 +24,12 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
     <section id="top" className="band relative">
       <div className="mx-auto max-w-page px-6 pb-16 pt-32 md:pb-24 md:pt-40">
         {current && (
-          <p className="hero-in flex flex-wrap items-center gap-x-2 text-sm text-muted">
-            <span className="size-1.5 shrink-0 rounded-full bg-[rgb(var(--tone-status))]" aria-hidden="true" />
-            {t(locale, 'currently')} {current.role} {t(locale, 'at')} {current.company}
+          <p className="hero-in flex items-start gap-x-2 text-sm text-muted">
+            {/* Centred on the first line, however many lines the job title takes. */}
+            <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-[rgb(var(--tone-status))]" aria-hidden="true" />
+            <span>
+              {t(locale, 'currently')} {current.role} {t(locale, 'at')} {current.company}
+            </span>
           </p>
         )}
         {/* Its own line, so a wrap never strands a separator. */}

@@ -270,6 +270,17 @@ export type Project = {
 export async function getProjects(locale: Locale = 'en'): Promise<Project[]> {
   const entries = await TREE[locale].projects.all()
 
+  // Photos and clips carry no language. A translation without its own shows the
+  // English one, so an upload in the manager only has to be made once.
+  const media = new Map(
+    locale === 'en'
+      ? []
+      : (await TREE.en.projects.all()).map(({ slug, entry }) => [
+          slug,
+          { clip: entry.clip, image: entry.image },
+        ]),
+  )
+
   // `order` is nullable in the schema — an entry saved without one sorts last
   // rather than throwing or jumping to the front.
   const rank = (o: number | null) => o ?? Number.MAX_SAFE_INTEGER
@@ -285,8 +296,8 @@ export async function getProjects(locale: Locale = 'en'): Promise<Project[]> {
       featured: entry.featured,
       tone: entry.tone as Tone,
       visual: entry.visual as VisualKind,
-      clip: entry.clip ?? undefined,
-      image: entry.image ?? undefined,
+      clip: entry.clip ?? media.get(slug)?.clip ?? undefined,
+      image: entry.image ?? media.get(slug)?.image ?? undefined,
       summary: entry.summary,
       problem: entry.problem,
       solution: entry.solution,
