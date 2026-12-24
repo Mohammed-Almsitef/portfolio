@@ -37,6 +37,7 @@ export default function CommandPalette({
   email,
   resumeUrl,
   socials,
+  assistant = false,
 }: {
   locale: Locale
   sections: SectionEntry[]
@@ -44,6 +45,7 @@ export default function CommandPalette({
   email: string
   resumeUrl: string
   socials: { label: string; href: string }[]
+  assistant?: boolean
 }) {
   const router = useRouter()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -117,6 +119,16 @@ export default function CommandPalette({
     }))
 
     const connect: Item[] = [
+      ...(assistant
+        ? [
+            {
+              id: 'ask',
+              label: t(locale, 'askOpen'),
+              // After the palette has closed, so focus lands in the chat.
+              run: () => setTimeout(() => window.dispatchEvent(new Event('ask:open'))),
+            },
+          ]
+        : []),
       {
         id: 'email',
         label: emailCopied ? t(locale, 'emailCopied') : t(locale, 'copyEmailAction'),
@@ -150,7 +162,7 @@ export default function CommandPalette({
       { title: t(locale, 'groupAppearance'), items: appearance },
     ]
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale, sections, projects, socials, resumeUrl, email, themeMode, emailCopied])
+  }, [locale, sections, projects, socials, resumeUrl, email, themeMode, emailCopied, assistant])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

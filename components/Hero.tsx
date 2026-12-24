@@ -1,4 +1,6 @@
 import { getAbout, getExperience, getSite } from '@/lib/content'
+import AskButton from './AskButton'
+import { assistantEnabled } from '@/lib/assistant/config'
 import CountUp from './CountUp'
 import SlamViewport from './SlamViewport'
 import { simLabels } from '@/lib/simLabels'
@@ -72,6 +74,11 @@ export default async function Hero({ locale = 'en' }: { locale?: Locale }) {
                 {t(locale, 'getInTouch')}
               </a>
             </div>
+            {assistantEnabled() && (
+              <p className="mt-5 text-center text-sm sm:text-start">
+                <AskButton label={t(locale, 'askOpen')} />
+              </p>
+            )}
 
             {/* Proof, as a fact strip. Edited under About → Headline figures. */}
             {about.stats.length > 0 && (

@@ -1,3 +1,5 @@
+import AskDialog from '@/components/AskDialog'
+import { assistantEnabled } from '@/lib/assistant/config'
 import Nav from '@/components/Nav'
 import CommandPalette from '@/components/CommandPalette'
 import Hero from '@/components/Hero'
@@ -94,7 +96,9 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
       <Footer locale={locale} />
       <BackToTop label={t(locale, 'backToTop')} />
+      {assistantEnabled() && <AskDialog locale={locale} email={site.email} />}
       <CommandPalette
+        assistant={assistantEnabled()}
         locale={locale}
         sections={sections}
         projects={projects.map((p) => ({ slug: p.slug, title: p.title, year: p.year }))}

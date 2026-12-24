@@ -124,3 +124,10 @@ export async function failureCount(ip: string): Promise<number> {
 export async function clearFailures(ip: string): Promise<void> {
   await redis(['DEL', ATTEMPTS_PREFIX + ip])
 }
+
+/** Count one use of `key` in a fixed window, for rate limits outside the manager. */
+export async function countHit(key: string, windowSeconds: number): Promise<number> {
+  const count = await redis<number>(['INCR', key])
+  if (count === 1) await redis(['EXPIRE', key, windowSeconds])
+  return count
+}

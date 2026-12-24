@@ -1,4 +1,6 @@
 import { getContact, getSite, getSocials } from '@/lib/content'
+import AskButton from './AskButton'
+import { assistantEnabled } from '@/lib/assistant/config'
 import ContactForm from './ContactForm'
 import CopyEmail from './CopyEmail'
 import Section from './Section'
@@ -57,6 +59,12 @@ export default async function Contact({
               </a>
             )}
           </div>
+
+          {assistantEnabled() && (
+            <p className="mt-5 text-sm">
+              <AskButton label={t(locale, 'askOpen')} />
+            </p>
+          )}
 
           {socials.length > 0 && (
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
