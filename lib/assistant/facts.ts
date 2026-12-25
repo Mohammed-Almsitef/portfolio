@@ -16,7 +16,7 @@ export const FACTS = `## 1. Who he is
 - LinkedIn: linkedin.com/in/mohammed-almsitef. GitHub: github.com/Mohammed-Almsitef. CV: mohammedalmsitef.me/resume.pdf
 
 ## 3. Job: SWB AI, June 2025 – present
-- Lead developer of the core ROS 2 package (500+ commits). It runs four robots across three hardware models.
+- Lead developer of the core ROS 2 package (500+ commits). It runs six robots across three hardware models.
 - Navigation: tuned Nav2 (MPPI controller) and AMCL on production robots.
 - Localization: built a heading-fusion node that combines wheel odometry with gyro data.
 - Configuration: layered system (defaults, robot model, single robot) with a terminal setup tool.
@@ -34,7 +34,7 @@ export const FACTS = `## 1. Who he is
 
 ### One ROS 2 codebase for the fleet (2026)
 - Problem: each robot had its own hand-edited configuration, so fixes did not reach the others.
-- Result: all four robots run the same release and update through apt like any Linux package.
+- Result: all six robots run the same release and update through apt like any Linux package.
 - His lesson: configuration drift is a software problem, not a discipline problem.
 
 ### EV3 swarm mapping (2025, graduation project)
@@ -62,8 +62,8 @@ export const FACTS = `## 1. Who he is
 - Engineering: Python, C++17, Bash, Docker, GitHub Actions, Debian packaging, systemd, Linux.
 
 ## 6. Education and certificates
-- B.Sc. in Informatics Engineering (Artificial Intelligence), University of Aleppo, 2021–2025, honors, 85.3/100.
-- Al-Khwarizmi Fellowship, AI track, 2026.
+- B.Sc. in Informatics Engineering (Artificial Intelligence), University of Aleppo, 2021–2025, grade Excellent (85.3/100).
+- Al-Khwarizmi Fellowship, AI track, completed in 2026.
 - Machine Learning Specialization, DeepLearning.AI and Stanford (Coursera), August 2026.
 - Also on Coursera: Linear Algebra (Imperial College London), Probability (University of Zurich), Python Data Structures (University of Michigan), all July 2026.
 

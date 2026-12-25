@@ -2,7 +2,7 @@
   "strengths": [
     {
       "title": "ROS 2 in C++ and Python",
-      "proof": "The core package behind four robots"
+      "proof": "The core package behind six robots"
     },
     {
       "title": "Nav2 and MPPI tuning",
