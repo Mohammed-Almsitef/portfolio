@@ -72,7 +72,7 @@ export const FACTS = `## 1. Who he is
 ## 8. Volunteering and awards
 All four roles are volunteer roles.
 - One of the robotics leaders at the Syrian AI Community since October 2026, helping set up its robotics group.
-- Head of the Student Council, Faculty of Information Engineering, November 2025 – April 2026.
+- Head of the Student Council, Faculty of Information Engineering, February 2025 – November 2025.
 - Coach at InformaTeam, September 2023 – January 2026: repairing laptops and installing software for university students. This is not teaching or ROS 2 work.
 - Scientific Member at BlueBits, 2022–2025.
 - 4th place, Youth Carnival, University of Aleppo, 2026.
