@@ -66,12 +66,12 @@ export const FACTS = `## 1. Who he is
 - Engineering: Python, C++, Bash, Docker, GitHub Actions, Debian packaging, systemd, Linux.
 
 ## 6. Education and certificates
-- B.Sc. in Informatics Engineering (Artificial Intelligence), University of Aleppo, 2021–2025, grade Excellent (85.3/100).
+- B.Sc. in Informatics Engineering (Artificial Intelligence), University of Aleppo, 2020–2025, grade Excellent (85.3/100).
 - Machine Learning Specialization, DeepLearning.AI and Stanford (Coursera), August 2026.
 - Also on Coursera: Linear Algebra (Imperial College London), Probability (University of Zurich), Python Data Structures (University of Michigan), all July 2026.
 
 ## 7. Teaching
-- Wrote ROS 2 course material in Arabic and English: a three-course program of about 31 weeks, plus student guides on URDF, xacro, RViz2 and TurtleBot3.
+- ROS 2 instructor and course author at SWB Academy (2026). Wrote ROS 2 course material in Arabic and English: a three-course program of about 31 weeks, plus student guides on URDF, xacro, RViz2 and TurtleBot3.
 
 ## 8. Volunteering and awards
 All four roles are volunteer roles.
