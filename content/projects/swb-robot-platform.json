@@ -3,7 +3,7 @@
   "year": "2026",
   "tone": "teal",
   "visual": "fleet",
-  "summary": "The ROS 2 package that runs every SWB robot. Six robots of three different models share the same code and get their updates through apt, like any other Linux package.",
+  "summary": "The ROS 2 package that runs every SWB robot. Many robots of four different models share the same code and get their updates through apt, like any other Linux package.",
   "problem": "SWB's robots had grown one at a time. Each one carried hand-edited navigation and driver config that had drifted away from the repository, so a fix on one robot quietly failed to reach the others, and updating a robot meant SSH, copying files and hoping. With different bases, lidars, cameras and wheel drivers across the fleet, there was no single answer to the question \"what software is this robot running?\"",
   "solution": "I rebuilt the robot package around a layered configuration model (package defaults, then a robot-model layer, then a thin per-robot layer), so a robot's config is the shared release plus only what is genuinely unique to it. A terminal setup tool writes the identity and robot layer, and the whole package ships as versioned Debian packages from an apt repository instead of being copied by hand.",
   "how": [
@@ -17,7 +17,7 @@
   ],
   "testing": "Unit tests with GoogleTest and pytest for the navigation, charging, localization and configuration managers, then staged rollouts on the real fleet: one robot first, the rest once it had run cleanly. Field failures became fixes in the package rather than one-off patches: lidar-filter angle wrapping, udev serial names that shifted at boot, DDS shared memory wiped on SSH logout, and YAML booleans that silently broke a parameter.",
   "results": [
-    "All six robots migrated onto the same layered release, with their hand-edited config reduced to a small, reviewable robot layer.",
+    "The whole fleet migrated onto the same layered release, with its hand-edited config reduced to a small, reviewable robot layer.",
     "Robots update through apt like any other Linux package instead of by copying files over SSH.",
     "Fixes and features now reach the whole fleet through one release instead of drifting per robot."
   ],

@@ -2,7 +2,7 @@
   "strengths": [
     {
       "title": "ROS 2 in C++ and Python",
-      "proof": "The core package behind six robots"
+      "proof": "The core package behind SWB's robots"
     },
     {
       "title": "Nav2 and MPPI tuning",
@@ -97,7 +97,7 @@
       "title": "Engineering & Delivery",
       "tone": "emerald",
       "items": [
-        "C++17",
+        "C++",
         "GoogleTest & pytest",
         "Docker",
         "GitHub Actions CI/CD",

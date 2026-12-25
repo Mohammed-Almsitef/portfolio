@@ -2,7 +2,7 @@
   "strengths": [
     {
       "title": "ROS 2 بلغتي Python وC++‎",
-      "proof": "الحزمة الأساسية لستة روبوتات"
+      "proof": "الحزمة الأساسية لروبوتات SWB"
     },
     {
       "title": "ضبط Nav2 وMPPI",
@@ -97,7 +97,7 @@
       "title": "الهندسة والتسليم",
       "tone": "emerald",
       "items": [
-        "C++17",
+        "C++",
         "GoogleTest & pytest",
         "Docker",
         "GitHub Actions CI/CD",
