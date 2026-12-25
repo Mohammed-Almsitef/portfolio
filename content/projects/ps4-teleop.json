@@ -18,10 +18,10 @@
   "testing": "76 unit tests across the core state machine, kinematics, controller mapping and light bar, plus flake8 and pep257 checks in the ROS 2 test suite. Driven with a real controller on differential-drive robots; the other robot types have not been tried on hardware yet.",
   "results": [
     "Drives real differential-drive robots, with modes for other wheeled, legged, aerial and underwater robots in the same package.",
-    "Safety behaviour (deadman, latched e-stop, watchdog, ramps) is the default rather than something each robot has to add."
+    "Safety behavior (deadman, latched e-stop, watchdog, ramps) is the default rather than something each robot has to add."
   ],
   "lessons": [
-    "Safety features are cheapest when they are the tool's default behaviour, not an option someone has to remember to turn on.",
+    "Safety features are cheapest when they are the tool's default behavior, not an option someone has to remember to turn on.",
     "Most of the edge cases were about people, not robots: panicked double taps, a controller dropped on the floor, someone forgetting they left driving enabled."
   ],
   "role": "Sole author.",

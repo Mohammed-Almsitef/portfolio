@@ -48,6 +48,10 @@ export const FACTS = `## 1. Who he is
 - Result: R² about 0.94–0.99. A Transformer version overfitted, so the simpler LSTM was chosen.
 - Team of five. His role: team lead; helped collect and clean the data and train the model.
 
+### Bumperbot (2026)
+- A real two-wheeled robot he uses in his ROS 2 course. ROS 2 Jazzy, C++, ros2_control, ESP32 and Raspberry Pi 5.
+- He wrote the ESP32 firmware (wheel speed control, automatic stop when communication is lost) and the C++ ros2_control interface, and set up odometry, LiDAR, SLAM Toolbox and Nav2.
+
 ### ps4_teleop (2026)
 - A ROS 2 package for driving robots with a PS4 controller: wheeled, legged, drone and underwater types.
 - Safety is on by default: deadman button, latched emergency stop, watchdog and acceleration limits. 76 unit tests.
@@ -57,7 +61,7 @@ export const FACTS = `## 1. Who he is
 ## 5. Skills
 - ROS 2 and navigation: rclcpp, rclpy, Nav2, MPPI, SLAM Toolbox, AMCL, robot_localization, ros2_control, TF2, URDF.
 - Sensors: LiDAR filtering, point clouds (PCL), depth cameras, IMU and gyro.
-- Hardware: BLDC motors, Modbus/RS-485, serial, GPIO, Orange Pi, Raspberry Pi.
+- Hardware: BLDC motors, Modbus/RS-485, serial, GPIO, ESP32, Orange Pi, Raspberry Pi.
 - AI: TensorFlow/Keras, LSTM and Transformer models, Word2Vec, NLTK, LLM applications and agents.
 - Engineering: Python, C++, Bash, Docker, GitHub Actions, Debian packaging, systemd, Linux.
 
@@ -72,7 +76,7 @@ export const FACTS = `## 1. Who he is
 ## 8. Volunteering and awards
 All four roles are volunteer roles.
 - One of the robotics leaders at the Syrian AI Community since October 2026, helping set up its robotics group.
-- Head of the Student Council, Faculty of Information Engineering, February 2025 – November 2025.
+- Head of the Student Council, Faculty of Informatics Engineering, February 2025 – November 2025.
 - Coach at InformaTeam, September 2023 – January 2026: repairing laptops and installing software for university students. This is not teaching or ROS 2 work.
 - Scientific Member at BlueBits, 2022–2025.
 - 4th place, Youth Carnival, University of Aleppo, 2026.

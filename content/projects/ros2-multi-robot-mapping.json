@@ -54,7 +54,7 @@
   "lessons": [
     "The EV3 motors and single IR sensor were the real constraint, not the software. Most of the design effort went into making SLAM Toolbox happy with far less sensor data than it expects, rather than into the SLAM algorithm itself.",
     "Building a software simulator early, rather than depending on always having two physical robots free and charged, made integration work far faster to iterate on.",
-    "Bridging over MQTT instead of trying to get any form of ROS 2 onto the brick itself was the only workable path given the EV3's compute. Sometimes the right architecture sometimes means keeping the constrained device as dumb as possible."
+    "Bridging over MQTT instead of trying to get any form of ROS 2 onto the brick itself was the only workable path given the EV3's compute. Sometimes the right architecture means keeping the constrained device as dumb as possible."
   ],
   "role": "Team lead; ROS 2 programming for the robot-to-PC communication layer, and running the hardware experiments.",
   "tags": [

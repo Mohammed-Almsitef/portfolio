@@ -3,7 +3,7 @@
   "photoOnPhones": true,
   "languages": "Arabic (native) · English (B1)",
   "paragraphs": [
-    "I studied Informatics Engineering at the University of Aleppo, specialising in artificial intelligence, and graduated in 2025 with an Excellent grade. I joined SWB in June 2025 and learned robotics on the job.",
+    "I studied Informatics Engineering at the University of Aleppo, specializing in artificial intelligence, and graduated in 2025 with an Excellent grade. I joined SWB in June 2025 and learned robotics on the job.",
     "Today I'm the lead developer of the ROS 2 package that runs our robots. The problems I like most are the ones you only find on real hardware: weak motors, limited sensors and networks that drop out.",
     "I also design ROS 2 course material. The small robot in the simulation above comes from it."
   ],
