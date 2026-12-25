@@ -16,14 +16,14 @@ export const PALETTE = {
   button: '#e8582c',
   buttonHover: '#f4754d',
   buttonText: '#16100c',
-  page: '#e6ebf2',
-  panel: '#f7f9fc',
-  raised: '#d9e0ea',
-  line: '#c5ceda',
-  lineStrong: '#8e9aac',
+  page: '#f1eee7',
+  panel: '#fcfbf8',
+  raised: '#e6e1d6',
+  line: '#d6d0c3',
+  lineStrong: '#a39c8d',
   ink: '#16233a',
-  body: '#2f3b4f',
-  muted: '#4c586b',
+  body: '#363d49',
+  muted: '#5a5f68',
   accent: '168 54 18',
   logoAccent: '#e8582c',
   darkBg: '#1b1c1e',
@@ -46,7 +46,7 @@ const P = PALETTE
 /** Set after globals.css; the repeated :root outranks its older theme rules. */
 export const PALETTE_CSS = `
 :root:root:root:root{--band:${P.band};--band-body:${P.bandBody};--band-muted:${P.bandMuted};--band-line:${P.bandLine};--btn:${P.button};--btn-hover:${P.buttonHover};--btn-text:${P.buttonText};
---color-bg:${P.page};--color-surface:${P.panel};--color-elevated:${P.raised};--color-border:${P.line};--color-border-strong:${P.lineStrong};--outline:#6f7c8f;
+--color-bg:${P.page};--color-surface:${P.panel};--color-elevated:${P.raised};--color-border:${P.line};--color-border-strong:${P.lineStrong};--outline:#807a6e;
 --color-text:${P.ink};--color-body:${P.body};--color-muted:${P.muted};--accent-tone:${P.accent};--logo-ink:${P.ink};--logo-accent:${P.logoAccent}}
 :root:root:root[data-theme='dark']{--band:${P.bandDark};--band-body:${P.darkBandBody};--band-muted:${P.darkBandMuted};--band-line:${P.darkBandLine};--btn:${P.darkButton};--btn-hover:${P.darkButtonHover};--btn-text:${P.darkButtonText};
 --color-bg:${P.darkBg};--color-surface:${P.darkSurface};--color-elevated:${P.darkElevated};--color-border:${P.darkLine};--color-border-strong:${P.darkLineStrong};
